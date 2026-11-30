@@ -40,3 +40,31 @@ frontend = [
     "httpx>=0.28.1",
     "streamlit>=1.67.0",
 ]
+
+# Import rules, checked in CI with `uv run lint-imports`
+[tool.importlinter]
+root_package = "study_buddy"
+
+[[tool.importlinter.contracts]]
+name = "Backend layers: api -> ingestion/qa -> storage -> embedding -> models"
+type = "layers"
+layers = [
+    "study_buddy.api",
+    "study_buddy.ingestion | study_buddy.qa",
+    "study_buddy.storage",
+    "study_buddy.embedding",
+    "study_buddy.models",
+]
+
+[[tool.importlinter.contracts]]
+name = "Frontend only talks to the backend over HTTP"
+type = "forbidden"
+source_modules = ["study_buddy.frontend"]
+forbidden_modules = [
+    "study_buddy.api",
+    "study_buddy.ingestion",
+    "study_buddy.qa",
+    "study_buddy.storage",
+    "study_buddy.embedding",
+    "study_buddy.models",
+]
