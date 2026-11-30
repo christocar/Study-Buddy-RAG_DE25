@@ -39,3 +39,10 @@ def ask(question: str) -> dict:
     response = httpx.post(f"{API_URL}/ask", json={"question": question}, timeout=120)
     response.raise_for_status()
     return response.json()
+
+
+def upload_youtube(url: str) -> dict:
+    # backend fetches the transcript and ingests it, so same long timeout as upload
+    response = httpx.post(f"{API_URL}/youtube", json={"url": url}, timeout=120)
+    response.raise_for_status()
+    return response.json()
