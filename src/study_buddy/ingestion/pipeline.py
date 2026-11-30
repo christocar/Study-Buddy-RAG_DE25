@@ -26,7 +26,7 @@ Phase 3s reconciliation will find those chunks without vectors/vectors without c
 
 from study_buddy.embedding.embed import embed_texts, get_embedding_client
 from study_buddy.ingestion.chunker import chunk_document
-from study_buddy.ingestion.loaders.text import load_text_file
+from study_buddy.ingestion.loaders.router import load_file
 from study_buddy.models import Document
 from study_buddy.storage.postgres import get_connection, save_document
 from study_buddy.storage.vector_store import get_vector_db, save_vectors
@@ -78,5 +78,5 @@ def ingest_file(filename: str, data: bytes) -> int:
     short to give a single chunk (less than MIN_SECTION_CHARS constant).
     """
     # Step 1: File --> Document, then the rest of the way in ingest_document
-    document = load_text_file(filename, data)
+    document = load_file(filename, data)
     return ingest_document(document)
