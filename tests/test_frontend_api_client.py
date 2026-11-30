@@ -3,6 +3,16 @@ import httpx
 from study_buddy.frontend import api_client
 
 
+def test_upload_youtube_sends_the_link(monkeypatch):
+    def handler(request):
+        assert request.url.path == "/youtube"
+        assert request.read() == b'{"url":"https://youtu.be/abc"}'
+        return httpx.Response(200, json={"document_id": 5, "filename": "My video"})
+
+    fake_backend(handler, monkeypatch)
+    assert api_client.upload_youtube("https://youtu.be/abc")["document_id"] == 5
+
+
 def fake_backend(handler, monkeypatch):
     # route every httpx.post to our handler instead of a real backend
     def fake_post(url, **kwargs):
