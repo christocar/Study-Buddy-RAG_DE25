@@ -3,12 +3,17 @@
 # These tests need Postgres. They use the pg_conn fixture from conftest.py, which
 # skips them when POSTGRES_HOST is not set (CI) and rolls everything back at the end.
 # Run them with: uv run --env-file .env pytest tests/test_storage_postgres.py -v
+from datetime import datetime
 
 import psycopg
 import pytest
 
-from study_buddy.models import Answer, Chunk, Document, Section, Source
-from study_buddy.storage.postgres import read_chunks_by_ids, save_document
+from study_buddy.models import Answer, Chunk, Document, DocumentInfo, Section, Source
+from study_buddy.storage.postgres import (
+    read_chunks_by_ids,
+    read_documents,
+    save_document,
+)
 
 
 # Small helpers so each test only shows what it is about
@@ -224,3 +229,67 @@ def test_read_result_fits_answer(pg_conn):
     assert all(isinstance(source, Source) for source in sources)
     answer = Answer(answer="Because of the notes.", sources=sources)
     assert answer.sources == sources
+
+
+# ---- read_documents (ticket #57) ----
+
+
+# Helpers for the tests below
+def read_saved(conn, *document_ids):
+    # The local database may already hold other documents (your sample.pdf).
+    # Keep only the ones this test saved, so the test never depends on old rows.
+    return [doc for doc in read_documents(conn) if doc.id in document_ids]
+
+
+def set_created_at(conn, document_id, created_at):
+    conn.execute(
+        "UPDATE documents SET created_at = %s WHERE id = %s", (created_at, document_id)
+    )
+
+
+# T17: newest first. The document saved first gets the LATER date, so the test
+# proves the order follows created_at and not the id
+def test_read_documents_newest_first(pg_conn):
+    first_id, _ = save_document(pg_conn, make_document("a.txt"), make_chunks(1))
+    second_id, _ = save_document(pg_conn, make_document("b.txt"), make_chunks(1))
+    set_created_at(pg_conn, first_id, datetime(2030, 1, 2))
+    set_created_at(pg_conn, second_id, datetime(2030, 1, 1))
+
+    documents = read_saved(pg_conn, first_id, second_id)
+
+    assert [doc.id for doc in documents] == [first_id, second_id]
+
+
+# T18: same created_at, so the higher id comes first (the second ORDER BY key).
+# The date is set by hand: now() is the same inside one transaction anyway
+def test_read_documents_same_created_at_higher_id_first(pg_conn):
+    first_id, _ = save_document(pg_conn, make_document("a.txt"), make_chunks(1))
+    second_id, _ = save_document(pg_conn, make_document("b.txt"), make_chunks(1))
+    same_moment = datetime(2030, 1, 1, 12, 0, 0)
+    set_created_at(pg_conn, first_id, same_moment)
+    set_created_at(pg_conn, second_id, same_moment)
+
+    documents = read_saved(pg_conn, first_id, second_id)
+
+    assert [doc.id for doc in documents] == [second_id, first_id]
+
+
+# T19: a fresh document has no status yet. Change this when #56 lands
+def test_read_documents_status_is_none_today(pg_conn):
+    document_id, _ = save_document(pg_conn, make_document(), make_chunks(1))
+
+    (document,) = read_saved(pg_conn, document_id)
+
+    assert document.status is None
+
+
+# T20: the result fits the model and carries the saved values
+def test_read_documents_result_fits_the_model(pg_conn):
+    document_id, _ = save_document(pg_conn, make_document("week1.txt"), make_chunks(1))
+
+    (document,) = read_saved(pg_conn, document_id)
+
+    assert isinstance(document, DocumentInfo)
+    assert document.filename == "week1.txt"
+    assert document.source_type == "txt"
+    assert isinstance(document.created_at, datetime)

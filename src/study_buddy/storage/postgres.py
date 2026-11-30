@@ -19,7 +19,7 @@ import psycopg
 from psycopg.rows import class_row
 from psycopg.types.json import Jsonb
 
-from study_buddy.models import Chunk, Document, Source
+from study_buddy.models import Chunk, Document, DocumentInfo, Source
 
 
 def get_connection() -> psycopg.Connection:
@@ -34,6 +34,9 @@ def get_connection() -> psycopg.Connection:
     When the block ends without an error, psycopg commits (saves for real).
     If there is an error, it rolls back (throws the changes away). Either way
     the connection is closed at the end.
+
+    Adds read_documents(), which GET /documents (api/documents.py)
+    calls to list the saved documents for the frontend.
     """
     return psycopg.connect(
         host=os.environ["POSTGRES_HOST"],
@@ -130,3 +133,27 @@ def read_chunks_by_ids(conn: psycopg.Connection, chunk_ids: list[int]) -> list[S
     return [
         by_id[chunk_id] for chunk_id in dict.fromkeys(chunk_ids) if chunk_id in by_id
     ]
+
+
+def read_documents(conn: psycopg.Connection) -> list[DocumentInfo]:
+    """
+    Read all saved documents, newest first. Returns one DocumentInfo per row.
+
+    Called by GET /documents (api/documents.py, ticket #57), and the answer
+    goes to the documents list in the frontend (ticket #58).
+
+    No user input goes into this query, so it needs no %s parameters.
+    An empty table gives an empty list.
+    """
+    # Two sort keys. Two uploads in the same second can get the same
+    # created_at, and SQL promises no order for equal values. id DESC as a
+    # second key makes the newest upload (the highest id) come first, every time.
+    # The column names match the field names of DocumentInfo, so class_row
+    # builds a DocumentInfo straight from each row. status is NULL in the
+    # table until #56, and it becomes None here.
+    with conn.cursor(row_factory=class_row(DocumentInfo)) as cur:
+        return cur.execute(
+            "SELECT id, filename, source_type, status, created_at "
+            "FROM documents "
+            "ORDER BY created_at DESC, id DESC"
+        ).fetchall()
