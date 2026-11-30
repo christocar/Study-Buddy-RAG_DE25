@@ -15,6 +15,7 @@ Do we want functionality for a new filetype?
 
 from pathlib import PurePath
 
+from study_buddy.ingestion.loaders.pdf import load_pdf
 from study_buddy.ingestion.loaders.text import load_text_file
 from study_buddy.models import Document
 
@@ -22,6 +23,7 @@ from study_buddy.models import Document
 LOADERS = {
     "txt": load_text_file,
     "md": load_text_file,
+    "pdf": load_pdf,
 }
 
 
