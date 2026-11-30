@@ -13,6 +13,7 @@ file_hash, status, error_message and char_count are not included.
 TODO: Update fields for when we need fields mentioned above.
 """
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -75,6 +76,29 @@ class Source(BaseModel):
     filename: str
     source_location: dict | None = None
     content: str
+
+
+# Class for ONE ROW in the documents list
+class DocumentInfo(BaseModel):
+    """
+    One row in the list that GET /documents returns.
+
+    This is NOT the same as Document. Document is what a loader hands to the
+    chunker, so it carries the sections. A document that is already saved is
+    only listed, so this has no sections, just what the list shows.
+
+    Field names match the columns in sql/schema.sql, because read_documents()
+    builds this straight from each row with class_row.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: int
+    filename: str
+    source_type: Literal["txt", "md", "pdf", "youtube"]
+    # None until #56 writes a status, so every old row is NULL
+    status: Literal["processing", "ready", "failed"] | None = None
+    created_at: datetime
 
 
 # Class for our ANSWERS
