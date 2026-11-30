@@ -1,10 +1,11 @@
 # Frontend: upload and ask
 
-_Indira · #35, #32, #33_
+_Indira · #35, #32, #33, #67_
 
 ```text
-UPLOAD  1_Upload.py → api_client.upload_file() → POST /upload → ingest_file()
-ASK     2_Ask.py    → api_client.ask()         → POST /ask    → retrieve() → generate()
+UPLOAD  1_Upload.py → api_client.upload_file()    → POST /upload  → ingest_file()
+VIDEO   1_Upload.py → api_client.upload_youtube() → POST /youtube → ingest_document()
+ASK     2_Ask.py    → api_client.ask()            → POST /ask     → retrieve() → generate()
 ```
 
 ## Rules
@@ -17,6 +18,10 @@ ASK     2_Ask.py    → api_client.ask()         → POST /ask    → retrieve()
 ## Known issue
 
 Uploading the same file twice gives duplicate sources (no `file_hash` yet, phase 2). Reset with `docker compose down -v`.
+
+## YouTube
+
+If YouTube blocks the server you get a 503 and the page shows the backend's message. Wait a bit, don't spam the button.
 
 ## Try it
 
