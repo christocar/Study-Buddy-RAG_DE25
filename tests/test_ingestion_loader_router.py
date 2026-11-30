@@ -7,9 +7,13 @@
 #
 # No files on disk required.
 
+from pathlib import Path
+
 import pytest
 
 from study_buddy.ingestion.loaders.router import load_file
+
+SAMPLE_PDF = Path(__file__).parent / "data" / "sample.pdf"
 
 
 # Test to make sure correct loaders are being reached
@@ -36,3 +40,19 @@ def test_suffix_letter_case():
 def test_unknown_suffix_is_refused(filename):
     with pytest.raises(ValueError, match=r"Supported file types are: .*\.md.*\.txt"):
         load_file(filename, b"Bytes")
+
+
+# A .pdf reaches the PDF loader, also when the suffix is in capitals
+def test_pdf_reaches_pdf_loader():
+    docs = load_file("LECTURE-NOTES.PDF", SAMPLE_PDF.read_bytes())
+
+    assert docs.source_type == "pdf"
+    assert docs.sections[0].source_location == {"page": 1}
+
+
+# The refusal now lists .pdf next to .md and .txt
+def test_refusal_lists_pdf():
+    with pytest.raises(
+        ValueError, match=r"Supported file types are: .*\.md.*\.pdf.*\.txt"
+    ):
+        load_file("blanc-de-hotot.png", b"Bytes")
