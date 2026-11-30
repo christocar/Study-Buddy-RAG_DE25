@@ -55,3 +55,18 @@ def test_blocked_gives_code_503(monkeypatch):
     response = client.post("/youtube", json={"url": LINK})
 
     assert response.status_code == 503
+
+
+# A wrong vector size is our config, not the user's link: 500, never 400
+def test_wrong_vector_size_gives_500(monkeypatch):
+    def wrong_size(document):
+        raise RuntimeError("Vector has 768 numbers, expected EMBEDDING_DIM=1024.")
+
+    monkeypatch.setattr(youtube, "load_youtube", fake_load_youtube)
+    monkeypatch.setattr(youtube, "ingest_document", wrong_size)
+    # Without this, TestClient raises the error in the test instead of answering
+    client_500 = TestClient(app, raise_server_exceptions=False)
+
+    response = client_500.post("/youtube", json={"url": LINK})
+
+    assert response.status_code == 500
