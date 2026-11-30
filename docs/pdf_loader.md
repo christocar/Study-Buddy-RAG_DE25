@@ -1,8 +1,5 @@
 # Ticket #54: PDF loader. Explained from zero
 
-> A `.txt` file is just text. A PDF is **pages**, and a student wants to hear *"it's on page 2"*.
-> So `load_pdf()` opens the PDF, reads it **page by page**, and gives each page its **page number**. Everything after the loader (chunker, Postgres, LanceDB, the Ask page) already knew how to carry that number, so this ticket changed nothing after the loader.
-
 ```mermaid
 flowchart LR
     A["bytes of<br/>lecture.pdf"] --> F["load_pdf()<br/>THIS TICKET"]
