@@ -118,6 +118,7 @@ CI runs ruff and pytest on every pull request.
 | [Chunking](docs/chunking_logic.md) | How text is split into chunks, and why they overlap |
 | [PDF loader](docs/pdf_loader.md) and [YouTube loader](docs/youtube_loader.md) | How each source becomes text |
 | [Frontend](docs/frontend.md) | The Streamlit pages |
+| [Logfire tracing](docs/logfire.md) | How to see what happens inside one question |
 
 ## Team
 
