@@ -92,7 +92,9 @@ def search_vectors(
         .search(vector)
         .distance_type("cosine")
         .limit(limit)
-        .select(["chunk_id"])
+        # _distance is asked for by name, even though only chunk_id is used.
+        # Leaving it out makes LanceDB print a deprecation warning on every search.
+        .select(["chunk_id", "_distance"])
         .to_list()
     )
     return [row["chunk_id"] for row in rows]
