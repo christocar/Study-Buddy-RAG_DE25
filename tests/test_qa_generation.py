@@ -6,12 +6,20 @@ reply right. Whether the real model says it doesn't know is checked by hand,
 with a real key.
 """
 
+import os
+
 import pytest
 from pydantic_ai import capture_run_messages, models
 from pydantic_ai.models.test import TestModel
 
 from study_buddy.models import Source
-from study_buddy.qa.generation import NO_ANSWER, generate, generation_agent
+from study_buddy.qa.generation import (
+    NO_ANSWER,
+    generate,
+    generation_agent,
+    generation_prompt,
+)
+from study_buddy.qa.prompts import GENERATION_INSTRUCTIONS
 
 # Stop the tests if anything tries to call a real model
 models.ALLOW_MODEL_REQUESTS = False
@@ -77,3 +85,37 @@ def test_no_used_chunks_gives_no_sources(missing):
         answer = generate("Something else?", SOURCES)
 
     assert answer.sources == []
+
+
+def test_without_logfire_the_repo_prompt_is_used():
+    # With a key, e.g. from uv run --env-file .env, Logfire may serve another version
+    if os.getenv("LOGFIRE_API_KEY"):
+        pytest.skip("LOGFIRE_API_KEY is set, so Logfire may serve the prompt")
+
+    # Without a key Logfire serves nothing, and the repo text wins
+    assert generation_prompt.get().reason == "code_default"
+
+    model = reply("It is unique.", [20])
+    with capture_run_messages() as messages, generation_agent.override(model=model):
+        generate("What is a primary key?", SOURCES)
+
+    assert messages[0].instructions == GENERATION_INSTRUCTIONS.strip()
+
+
+def test_a_version_from_logfire_reaches_the_model():
+    # override() stands in for a version served from Logfire
+    model = reply("It is unique.", [20])
+    with (
+        generation_prompt.override("Prompt version from Logfire."),
+        capture_run_messages() as messages,
+        generation_agent.override(model=model),
+    ):
+        generate("What is a primary key?", SOURCES)
+
+    assert messages[0].instructions == "Prompt version from Logfire."
+
+
+def test_no_answer_is_in_both_languages():
+    # With no chunks the model is never asked, so it can't match the language
+    assert "I don't know" in NO_ANSWER
+    assert "Jag vet inte" in NO_ANSWER
