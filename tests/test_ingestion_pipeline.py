@@ -36,7 +36,13 @@ NUMBERED_TEXT = " ".join(str(n) for n in range(CHUNK_SIZE)).encode("utf-8")
 @pytest.fixture
 def fakes(monkeypatch):
     # Each fake writes down what it got, so the tests can check it afterwards
-    calls = {"embedded": None, "saved_chunks": None, "vectors": None, "documents": {}}
+    calls = {
+        "embedded": None,
+        "saved_chunks": None,
+        "vectors": None,
+        "documents": {},
+        "ready": [],
+    }
 
     def fake_embed_texts(client, texts):
         calls["embedded"] = texts
@@ -59,6 +65,9 @@ def fakes(monkeypatch):
     def fake_save_vectors(db, chunk_ids, vectors):
         calls["vectors"] = dict(zip(chunk_ids, vectors))
 
+    def fake_mark_document_ready(conn, document_id):
+        calls["ready"].append(document_id)
+
     # Swap the names INSIDE pipeline.py, where ingest_file looks them up.
     # nullcontext() works in a with block like a connection, and gives None.
     monkeypatch.setattr(pipeline, "get_embedding_client", lambda: None)
@@ -68,6 +77,7 @@ def fakes(monkeypatch):
     monkeypatch.setattr(pipeline, "find_document_by_hash", fake_find_document_by_hash)
     monkeypatch.setattr(pipeline, "get_vector_db", lambda: None)
     monkeypatch.setattr(pipeline, "save_vectors", fake_save_vectors)
+    monkeypatch.setattr(pipeline, "mark_document_ready", fake_mark_document_ready)
     return calls
 
 
@@ -161,3 +171,25 @@ def test_different_text_gives_a_new_document(fakes):
 
     assert second_id != first_id
     assert len(fakes["documents"]) == 2
+
+
+# Test 8: a run that reaches the end marks its own document ready (Ticket #56)
+def test_successful_run_marks_document_ready(fakes):
+    document_id = pipeline.ingest_file("notes.txt", LONG_TEXT)
+
+    assert fakes["ready"] == [document_id]
+
+
+# Test 9: lanceDB fails by design, document reached Postgres,
+# but should not be marked with ready
+def test_lancedb_failure_does_not_mark_ready(fakes, monkeypatch):
+    def broken_save_vectors(db, chunk_ids, vectors):
+        raise RuntimeError("Lancedb is down")
+
+    monkeypatch.setattr(pipeline, "save_vectors", broken_save_vectors)
+
+    with pytest.raises(RuntimeError, match="Lancedb is down"):
+        pipeline.ingest_file("notes.txt", LONG_TEXT)
+
+    assert fakes["saved_chunks"] is not None  # it reached Postgres
+    assert fakes["ready"] == []
