@@ -11,6 +11,13 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
+- **Import rules:** (rules live in `[tool.importlinter]` in pyproject.toml)
+  - https://import-linter.readthedocs.io/
+
+```bash
+uv run lint-imports
+```
+
 - **Run test suite:**
 
 ```bash

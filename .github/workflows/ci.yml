@@ -11,7 +11,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      # Fetch the repos code to the GitHub machine 
+      # Fetch the repos code to the GitHub machine
       - uses: actions/checkout@v7
 
       # Install uv, with a cache so that packages are not downloaded every time it is run
@@ -28,6 +28,10 @@ jobs:
 
       # Formatting, check only. Does not modify any files
       - run: uv run ruff format --check .
+
+      # Import rules from [tool.importlinter] in pyproject.toml
+      # e.g. frontend can't import backend code, storage can't import qa
+      - run: uv run lint-imports
 
       # Lastly after lint + format check
       # Run testsuite
