@@ -4,10 +4,12 @@ import streamlit as st
 from study_buddy.frontend.api_client import error_message, upload_file, upload_youtube
 
 st.title("Upload")
-st.caption("Add your study material: a .txt or .md file, or a YouTube link.")
+st.caption("Add your study material: a .txt, .md or .pdf file, or a YouTube link.")
+
 
 st.subheader("File")
-uploaded = st.file_uploader("Pick a file", type=["txt", "md"])
+# keep in sync with LOADERS in ingestion/loaders/router.py
+uploaded = st.file_uploader("Pick a file", type=["txt", "md", "pdf"])
 
 if uploaded and st.button("Upload"):
     # spinner so people know something is happening
