@@ -1,7 +1,6 @@
 # pipeline.py script
 # One file goes in, chunks are stored in postgres and vectors in LanceDB
-# Code: English
-# Comments: English
+
 
 """
 Ingestion pipeline.
@@ -19,6 +18,13 @@ The order of the entire flow is:
 4: save the Document and its Chunks in Postgres that hands out the ids (Ticket #26)
 5: save the vectors in LanceDB under those ids (Ticket #28)
 6: mark the document as ready in Postgres (Ticket #56)
+
+Embedding comes BEFORE postgres since the API call is the step most likely to fail
+and IF it fails here then NOTHING has been saved yet. If the LanceDB write fails
+AFTER postgres, then the chunks stay without vectors and the document is never
+marked ready, so its status stays NULL.
+
+Phase 3s reconciliation will find those chunks without vectors/vectors without chunks.
 """
 
 import hashlib

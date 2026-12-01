@@ -7,8 +7,9 @@ Our models and the shape that every track hands to the next.
 Field names match our sql/schema.sql This way the same word means the same thing,
 from the loader to Postgres and out to the sources dropdown menu in streamlit.
 
-Only what Phase 1 needs right now:
-file_hash, status, error_message and char_count are not included.
+Only what we need right now: file_hash, error_message and char_count are not
+included. status is only in DocumentInfo. It is "ready" once the document is saved
+in both databases, otherwise None (Ticket #56).
 """
 
 from datetime import datetime
