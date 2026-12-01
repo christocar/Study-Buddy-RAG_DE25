@@ -19,7 +19,7 @@ import psycopg
 from psycopg.rows import class_row
 from psycopg.types.json import Jsonb
 
-from study_buddy.models import Chunk, Document, DocumentInfo, Source
+from study_buddy.models import DOCUMENT_STATUS, Chunk, Document, DocumentInfo, Source
 
 
 def get_connection() -> psycopg.Connection:
@@ -120,6 +120,22 @@ def find_document_by_hash(conn: psycopg.Connection, file_hash: str) -> int | Non
     ).fetchone()
     # fetchone() returns None when no row matches, otherwise a tuple like (6,)
     return row[0] if row else None
+
+
+# Function to mark a document as ready.
+# Failed or documents with issues will receive NULL anyway.
+def mark_document_ready(conn: psycopg.Connection, document_id: int) -> None:
+    """
+    Sets document status to 'ready'.
+
+    Called by ingest_document() as the last step in pipeline when the
+    document is saved in both Postgres and LanceDB. If a document
+    never gets this far it will remain as NULL.
+    """
+    conn.execute(
+        "UPDATE documents SET status = %s WHERE id = %s",
+        (DOCUMENT_STATUS, document_id),
+    )
 
 
 def read_chunks_by_ids(conn: psycopg.Connection, chunk_ids: list[int]) -> list[Source]:
