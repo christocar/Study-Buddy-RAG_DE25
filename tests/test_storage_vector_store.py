@@ -40,10 +40,10 @@ def test_search_in_empty_table_gives_empty_list(db):
 
 
 def test_wrong_vector_length_is_refused(db):
-    with pytest.raises(ValueError, match="EMBEDDING_DIM"):
+    with pytest.raises(RuntimeError, match="EMBEDDING_DIM"):
         save_vectors(db, [1], [[0.1, 0.2, 0.3]])
 
 
 def test_different_list_lengths_are_refused(db):
-    with pytest.raises(ValueError, match="chunk ids"):
+    with pytest.raises(RuntimeError, match="chunk ids"):
         save_vectors(db, [1, 2], [one_hot(0)])

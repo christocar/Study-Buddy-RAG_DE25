@@ -40,8 +40,10 @@ def _get_table(db: lancedb.DBConnection) -> lancedb.table.Table:
 
 
 def _check_dim(vector: list[float]) -> None:
+    # A wrong size means the embedding model and EMBEDDING_DIM don't match.
+    # That is our config, not the user's input, so RuntimeError and not ValueError.
     if len(vector) != EMBEDDING_DIM:
-        raise ValueError(
+        raise RuntimeError(
             f"Vector has {len(vector)} numbers, expected EMBEDDING_DIM={EMBEDDING_DIM}."
         )
 
@@ -53,11 +55,14 @@ def save_vectors(
     Save one vector per chunk id. chunk_ids[0] belongs to vectors[0], and so on,
     which is the order save_document() in storage/postgres.py returns the ids in.
 
-    Raises ValueError if the two lists have different lengths, or if a vector
-    is not EMBEDDING_DIM long. An empty list saves nothing.
+    Raises RuntimeError if the two lists have different lengths, or if a vector
+    is not EMBEDDING_DIM long. Both are faults on our side, never the user's,
+    so the endpoints answer 500. An empty list saves nothing.
     """
     if len(chunk_ids) != len(vectors):
-        raise ValueError(f"Got {len(chunk_ids)} chunk ids but {len(vectors)} vectors.")
+        raise RuntimeError(
+            f"Got {len(chunk_ids)} chunk ids but {len(vectors)} vectors."
+        )
     if not chunk_ids:
         return
 

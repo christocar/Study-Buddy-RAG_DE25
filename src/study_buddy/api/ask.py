@@ -17,8 +17,10 @@ class AskRequest(BaseModel):
 # model, so FastAPI runs this in a thread of its own
 @router.post("/ask")
 def ask(request: AskRequest) -> Answer:
-    try:
-        return answer_question(request.question)
-    except ValueError as error:
-        # a question with only spaces passes min_length, retrieve() refuses it
-        raise HTTPException(status_code=400, detail=str(error)) from error
+    # A question with only spaces passes min_length. It is the user's mistake,
+    # so it is stopped here with a 400. Everything after this line is our side:
+    # any error in the chain is left alone and becomes a 500.
+    if not request.question.strip():
+        raise HTTPException(status_code=400, detail="The question is empty.")
+
+    return answer_question(request.question)
