@@ -1,5 +1,5 @@
 # Ticket #26: Save to Postgres. Explained from zero
-
+> **Since #55:** `save_document` also takes `file_hash` and writes it, and the pipeline looks the hash up before it saves. The code below shows #26 as it was built. See [duplicate_uploads.md](duplicate_uploads.md).
 ---
 
 ## 0. The whole ticket overview
@@ -542,7 +542,7 @@ The tracker first proposed "`save_document` does not commit, the caller does". T
 | Tricky text | `O'Brien; DROP TABLE chunks;--` | Saved as plain text | `%s` parameters. T6 |
 | A second document | 3 more chunks | ids keep counting, `chunk_index` restarts at 0 | `SERIAL` vs the chunker's index. T7 |
 | Two chunks, same `chunk_index` | `0` and `0` | `UniqueViolation`, **nothing** saved, document row undone too | The `UNIQUE` rule + the transaction. T9 |
-| The same file uploaded twice | `notes.txt` again | Allowed: a **second** document with new ids | `filename` is not unique in the schema. `file_hash` (which would detect it) is empty until phase 2 |
+| The same text uploaded twice | `notes.txt` again | The pipeline returns the first document's id and `save_document` is never called. Two calls with the same `file_hash` give `UniqueViolation` | `UNIQUE` on `file_hash` (#55). T24 |
 | LanceDB fails *after* Postgres saved | the vector step crashes | Chunks stay in Postgres **without vectors** | The transaction only covers Postgres. Phase 3 reconciliation finds them |
 
 ### Ids can skip, and that is fine

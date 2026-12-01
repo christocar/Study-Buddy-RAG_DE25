@@ -12,7 +12,7 @@ erDiagram
         TIMESTAMP created_at "default now"
         VARCHAR20 status "phase 2 - processing, ready, failed"
         TEXT error_message "phase 2"
-        VARCHAR64 file_hash "optional - unique, stops the same file twice"
+        VARCHAR64 file_hash "optional - unique, SHA-256 of the text, stops the same text twice"
     }
 
     chunks {

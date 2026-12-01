@@ -17,7 +17,7 @@ ASK     2_Ask.py    → api_client.ask()            → POST /ask     → retrie
 
 ## Known issue
 
-Uploading the same file twice gives duplicate sources (no `file_hash` yet, phase 2). Reset with `docker compose down -v`.
+Uploading the same text twice gives back the first document's id, and the page shows the new filename. See [duplicate_uploads.md](duplicate_uploads.md).
 
 ## YouTube
 

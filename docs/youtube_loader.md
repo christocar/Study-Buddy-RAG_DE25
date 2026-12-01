@@ -42,7 +42,7 @@ curl -s -X POST http://localhost:8000/youtube \
 
 ## Known issues
 
-- The same video twice gives two documents, since we've got no duplicate check yet.
+- The same video twice is one document: the answer has the id of the first one. See [duplicate_uploads.md](duplicate_uploads.md).
 - From Azure, Youtube **may** block cloud IP addresses. Tested in phase 3.
 
 ## Test it without network
