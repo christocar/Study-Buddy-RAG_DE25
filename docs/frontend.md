@@ -1,11 +1,10 @@
 # Frontend: upload and ask
 
-_Indira · #35, #32, #33, #67, #66_
-
 ```text
 UPLOAD  1_Upload.py → api_client.upload_file()    → POST /upload  → ingest_file()
 VIDEO   1_Upload.py → api_client.upload_youtube() → POST /youtube → ingest_document()
 ASK     2_Ask.py    → api_client.ask()            → POST /ask     → retrieve() → generate()
+LIST    3_Documents.py → api_client.list_documents() → GET /documents → read_documents()
 ```
 
 ## Rules
