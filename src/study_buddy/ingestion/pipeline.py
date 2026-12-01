@@ -18,12 +18,7 @@ The order of the entire flow is:
 3: embed the chunk texts
 4: save the Document and its Chunks in Postgres that hands out the ids (Ticket #26)
 5: save the vectors in LanceDB under those ids (Ticket #28)
-
-Embedding comes BEFORE postgres since the API call is the step most likely to fail
-and IF it fails here then NOTHING has been saved yet. If the LanceDB write fails
-AFTER postgres, then the chunks stay without vectors.
-
-Phase 3s reconciliation will find those chunks without vectors/vectors without chunks.
+6: mark the document as ready in Postgres (Ticket #56)
 """
 
 import hashlib
@@ -35,6 +30,7 @@ from study_buddy.models import Document
 from study_buddy.storage.postgres import (
     find_document_by_hash,
     get_connection,
+    mark_document_ready,
     save_document,
 )
 from study_buddy.storage.vector_store import get_vector_db, save_vectors
@@ -95,6 +91,11 @@ def ingest_document(document: Document) -> int:
 
     # Step 5: LanceDB under the ids Postgres just gave out.
     save_vectors(get_vector_db(), chunk_ids, vectors)
+
+    # step 6: Both DBs have the document. If any step above
+    # fails the status will remain as NULL
+    with get_connection() as conn:
+        mark_document_ready(conn, document_id)
 
     return document_id
 

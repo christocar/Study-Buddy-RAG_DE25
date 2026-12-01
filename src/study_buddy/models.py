@@ -9,14 +9,14 @@ from the loader to Postgres and out to the sources dropdown menu in streamlit.
 
 Only what Phase 1 needs right now:
 file_hash, status, error_message and char_count are not included.
-
-TODO: Update fields for when we need fields mentioned above.
 """
 
 from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
+
+DOCUMENT_STATUS = "ready"
 
 
 # Class for the SECTIONS of our files
