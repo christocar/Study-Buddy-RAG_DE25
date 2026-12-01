@@ -819,6 +819,9 @@ wheels = [
 httpx = [
     { name = "logfire-sdk", extra = ["httpx"] },
 ]
+variables = [
+    { name = "logfire-sdk", extra = ["variables"] },
+]
 
 [[package]]
 name = "logfire-api"
@@ -878,6 +881,10 @@ wheels = [
 [package.optional-dependencies]
 httpx = [
     { name = "opentelemetry-instrumentation-httpx" },
+]
+variables = [
+    { name = "pydantic" },
+    { name = "pydantic-handlebars" },
 ]
 
 [[package]]
@@ -1492,6 +1499,18 @@ wheels = [
 ]
 
 [[package]]
+name = "pydantic-handlebars"
+version = "0.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/96/73/e55a1fe1a8788a5fa82d9209e796f4111e28f2d2fecab7173aa6d80516ad/pydantic_handlebars-0.2.1.tar.gz", hash = "sha256:d4124cfbf7d6e3bded9331a08ccccf6f29f3e3a93665b35b5d6061650aeeb49f", size = 176949, upload-time = "2026-05-25T01:24:38.354Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/55/11/364bc401f1d8fdb3947079fc43ffdfbfc9132d065981a03a95d2e87440c4/pydantic_handlebars-0.2.1-py3-none-any.whl", hash = "sha256:c713427d6498cf4b66814447d54753a2748f8a8d3a9f00c194192ddb3df61e52", size = 50476, upload-time = "2026-05-25T01:24:37.104Z" },
+]
+
+[[package]]
 name = "pydantic-settings"
 version = "2.16.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1871,6 +1890,7 @@ source = { editable = "." }
 backend = [
     { name = "fastapi", extra = ["standard"] },
     { name = "lancedb" },
+    { name = "logfire", extra = ["variables"] },
     { name = "openai" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pyarrow" },
@@ -1895,6 +1915,7 @@ frontend = [
 backend = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.165.0" },
     { name = "lancedb", specifier = ">=0.41.0" },
+    { name = "logfire", extras = ["variables"], specifier = ">=6.0.0" },
     { name = "openai", specifier = ">=3.57.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.9" },
     { name = "pyarrow", specifier = ">=26.0.1" },
