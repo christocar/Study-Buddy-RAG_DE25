@@ -13,6 +13,9 @@ this way the tests can run in CI. The loader and the chunker are the real ones.
 The fake Postgres hands out ids from 100 and not from 0. If the pipeline mixed up
 chunk_index and the chunk id, the vectors would end up under the wrong ids and
 the first test would fail.
+
+The fake PSQL also keeps a small table of saved documents by hash, so the duplicate
+tests (Ticket #55) can see what was saved and how many times.
 """
 
 from contextlib import nullcontext
@@ -33,17 +36,25 @@ NUMBERED_TEXT = " ".join(str(n) for n in range(CHUNK_SIZE)).encode("utf-8")
 @pytest.fixture
 def fakes(monkeypatch):
     # Each fake writes down what it got, so the tests can check it afterwards
-    calls = {"embedded": None, "saved_chunks": None, "vectors": None}
+    calls = {"embedded": None, "saved_chunks": None, "vectors": None, "documents": {}}
 
     def fake_embed_texts(client, texts):
         calls["embedded"] = texts
         # Vector number i is [i], so a test can see which vector went where
         return [[float(i)] for i in range(len(texts))]
 
-    def fake_save_document(conn, document, chunks):
+    def fake_save_document(conn, document, chunks, file_hash):
         calls["saved_chunks"] = chunks
+        # fake document table: hash -> id. The first doc gets id 69,
+        # next one 70, 71 etc etc..
+        document_id = 69 + len(calls["documents"])
+        calls["documents"][file_hash] = document_id
         # Ids from 100, so a mix-up with chunk_index (0, 1, 2...) cannot pass
-        return 7, [100 + chunk.chunk_index for chunk in chunks]
+        return document_id, [100 + chunk.chunk_index for chunk in chunks]
+
+    def fake_find_document_by_hash(conn, file_hash):
+        # None when hash is not in the faked table, like a real lookup
+        return calls["documents"].get(file_hash)
 
     def fake_save_vectors(db, chunk_ids, vectors):
         calls["vectors"] = dict(zip(chunk_ids, vectors))
@@ -54,6 +65,7 @@ def fakes(monkeypatch):
     monkeypatch.setattr(pipeline, "embed_texts", fake_embed_texts)
     monkeypatch.setattr(pipeline, "get_connection", nullcontext)
     monkeypatch.setattr(pipeline, "save_document", fake_save_document)
+    monkeypatch.setattr(pipeline, "find_document_by_hash", fake_find_document_by_hash)
     monkeypatch.setattr(pipeline, "get_vector_db", lambda: None)
     monkeypatch.setattr(pipeline, "save_vectors", fake_save_vectors)
     return calls
@@ -65,7 +77,7 @@ def test_vectors_go_under_the_ids_from_postgres(fakes):
 
     chunks = fakes["saved_chunks"]
     assert len(chunks) > 1  # with one chunk, the order would prove nothing
-    assert document_id == 7
+    assert document_id == 69
     # Vector i was made from the text of chunk i...
     assert fakes["embedded"] == [chunk.content for chunk in chunks]
     # ...and is saved under the id of chunk i
@@ -120,3 +132,32 @@ def test_chunk_text_find_its_own_chunk_first(fakes, monkeypatch, tmp_path):
     for chunk in chunks:
         hits = search_vectors(db, text_to_vectors(chunk.content))
         assert hits[0] == 100 + chunk.chunk_index
+
+
+# test 5: The same txt twice gives the same id and one saved document.
+# Should work the same with a new filename and file type (Ticket #55)
+def test_same_txt_twice_gives_one_doc(fakes):
+    first_id = pipeline.ingest_file("BellaDwarfRabbit.txt", LONG_TEXT)
+    second_id = pipeline.ingest_file("BellaHotot.md", LONG_TEXT)
+
+    assert second_id == first_id
+    assert len(fakes["documents"]) == 1
+
+
+# Test 6: a duplicate stops before the API call
+def test_duplicate_makes_no_api_call(fakes):
+    pipeline.ingest_file("notes.txt", LONG_TEXT)
+    fakes["embedded"] = None  # forget the first uploads call
+
+    pipeline.ingest_file("notes.txt", LONG_TEXT)
+
+    assert fakes["embedded"] is None
+
+
+# Test 7: a different text under the same filename is a new document
+def test_different_text_gives_a_new_document(fakes):
+    first_id = pipeline.ingest_file("BellaDwarfRabbit.txt", LONG_TEXT)
+    second_id = pipeline.ingest_file("BellaDwarfRabbit.txt", NUMBERED_TEXT)
+
+    assert second_id != first_id
+    assert len(fakes["documents"]) == 2
