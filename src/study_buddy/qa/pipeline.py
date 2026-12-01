@@ -13,6 +13,8 @@ is closed before the agent is called, so it is not held open while the
 model writes its answer.
 """
 
+import logfire
+
 from study_buddy.embedding.embed import get_embedding_client
 from study_buddy.models import Answer
 from study_buddy.qa.generation import generate
@@ -28,13 +30,22 @@ def answer_question(question: str, top_k: int = DEFAULT_TOP_K) -> Answer:
     Raises ValueError for an empty question (from retrieve). With no chunks
     found, the Answer says it doesn't know and has no sources.
     """
-    with get_connection() as conn:
-        sources = retrieve(
-            question,
-            client=get_embedding_client(),
-            db=get_vector_db(),
-            conn=conn,
-            top_k=top_k,
-        )
+    with logfire.span("answer_question", question=question, top_k=top_k):
+        # Chapter 1: find the nearest chunks
+        with logfire.span("retrieve") as span:
+            with get_connection() as conn:
+                sources = retrieve(
+                    question,
+                    client=get_embedding_client(),
+                    db=get_vector_db(),
+                    conn=conn,
+                    top_k=top_k,
+                )
+            span.set_attribute("sources_found", len(sources))
 
-    return generate(question, sources)
+        # Chapter 2: the agent writes the answer
+        with logfire.span("generate") as span:
+            answer = generate(question, sources)
+            span.set_attribute("sources_used", len(answer.sources))
+
+        return answer
