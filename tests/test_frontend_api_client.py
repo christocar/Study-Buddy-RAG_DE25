@@ -41,6 +41,17 @@ def test_ask_sends_the_question(monkeypatch):
     assert api_client.ask("What is RAG?")["answer"] == "RAG is..."
 
 
+def test_list_documents_gets_the_list(monkeypatch):
+    def handler(request):
+        assert request.method == "GET"
+        assert request.url.path == "/documents"
+        return httpx.Response(200, json=[{"id": 1, "filename": "notes.md"}])
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        monkeypatch.setattr(api_client.httpx, "get", client.get)
+        assert api_client.list_documents()[0]["filename"] == "notes.md"
+
+
 def test_error_message_for_a_refused_file_and_a_down_backend():
     request = httpx.Request("POST", "http://x/upload")
     response = httpx.Response(

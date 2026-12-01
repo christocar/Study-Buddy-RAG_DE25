@@ -46,3 +46,10 @@ def upload_youtube(url: str) -> dict:
     response = httpx.post(f"{API_URL}/youtube", json={"url": url}, timeout=120)
     response.raise_for_status()
     return response.json()
+
+
+def list_documents() -> list[dict]:
+    # newest first: [{"id", "filename", "source_type", "status", "created_at"}, ...]
+    response = httpx.get(f"{API_URL}/documents", timeout=10)
+    response.raise_for_status()
+    return response.json()
