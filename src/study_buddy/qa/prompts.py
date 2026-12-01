@@ -1,24 +1,24 @@
-"""
-The prompt the generation agent uses, versioned in the repo.
+"""Prompts for the answer step (generation).
 
-The text here is the source of truth. It is what runs when Logfire is not
-connected, in every container and in CI. The same text is saved as a version
-of the managed variable GENERATION_PROMPT_NAME in each person's own Logfire
-project, where a new wording can be tried without a redeploy.
+The text in this file is the source of truth. Logfire holds a copy as the
+managed variable GENERATION_PROMPT_NAME, so a new version can be tried
+without a redeploy. Without LOGFIRE_API_KEY, or if Logfire cannot be reached,
+the app uses the text in this file.
+
+The variable is a plain managed variable, not a Logfire Prompt Management
+prompt. Names that start with "prompt__" are reserved for Prompt Management,
+which needs the Logfire gateway. A plain variable works on the free plan.
 
 When the text changes:
-1. Bump GENERATION_PROMPT_VERSION.
-2. Save the same text as a new version in Logfire, so the two stay the same.
+1. Change GENERATION_INSTRUCTIONS below and bump GENERATION_PROMPT_VERSION.
+2. Save the same text as a new version of the variable in Logfire.
 
-This file lives in src/ and not in docs/, since the backend container only
-copies src/.
+This file lives in src/ because the backend container only copies src/.
 """
 
-GENERATION_PROMPT_NAME = "prompt__generation"
+GENERATION_PROMPT_NAME = "generation_instructions"
 GENERATION_PROMPT_VERSION = "v1"
 
-# Used when Retrieval finds no chunks. Then the model is never called, so it
-# can't pick the language of the question: both languages are given instead.
 NO_ANSWER = (
     "I don't know. The uploaded material doesn't cover this. "
     "/ Jag vet inte. Det uppladdade materialet tar inte upp det här."
