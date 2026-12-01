@@ -145,7 +145,7 @@ def list_documents() -> list[DocumentInfo]:
 | T1 to T4 in `test_api_documents.py` | no | A list with the five fields, an empty list, `created_at` as ISO text and a missing status as `null`, the route is registered |
 | T17 `newest_first` | yes | The order follows `created_at`, not the id |
 | T18 `same_created_at_higher_id_first` | yes | The tie-break on `id` works |
-| T19 `status_is_none_today` | yes | A fresh document has no status. **Change this when #56 lands** |
+| T19 `save_document_leaves_status_empty` | yes | A freshly saved document has no status. The pipeline sets `ready` later (#56) |
 | T20 `result_fits_the_model` | yes | Every item is a `DocumentInfo` with the saved values |
 
 How the API test works without a database: `monkeypatch.setattr(documents, "get_connection", ...)` replaces the name `get_connection` **inside `api/documents.py`** for the length of one test. The fake query returns rows chosen by the test. After the test, pytest puts the real functions back.

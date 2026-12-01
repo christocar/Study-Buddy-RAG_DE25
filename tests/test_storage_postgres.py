@@ -275,8 +275,8 @@ def test_read_documents_same_created_at_higher_id_first(pg_conn):
     assert [doc.id for doc in documents] == [second_id, first_id]
 
 
-# T19: a fresh document has no status yet. Change this when #56 lands
-def test_read_documents_status_is_none_today(pg_conn):
+# T19: save_document writes no status. Only the pipeline marks a document ready (#56)
+def test_save_document_leaves_status_empty(pg_conn):
     document_id, _ = save_document(pg_conn, make_document(), make_chunks(1))
 
     (document,) = read_saved(pg_conn, document_id)

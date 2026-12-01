@@ -26,7 +26,7 @@ for document in documents:
         {
             "File": document["filename"],
             "Type": document["source_type"],
-            # empty until #56 sets a status on save
+            # "ready" once saved in both databases (#56), empty if not
             "Status": document["status"] or "",
             # "2026-11-30T09:15:00.123" -> "2026-11-30 09:15"
             "Added": document["created_at"][:16].replace("T", " "),
