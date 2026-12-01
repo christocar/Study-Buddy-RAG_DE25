@@ -47,3 +47,18 @@ def test_wrong_vector_length_is_refused(db):
 def test_different_list_lengths_are_refused(db):
     with pytest.raises(RuntimeError, match="chunk ids"):
         save_vectors(db, [1, 2], [one_hot(0)])
+
+
+def test_search_ranks_by_direction_not_by_length(db):
+    # Chunk 1 points exactly like the question but is ten times longer.
+    # Chunk 2 is the same length as the question but points a little to the side.
+    query = one_hot(0)
+    long_same_direction = [10.0 * number for number in one_hot(0)]
+    short_at_an_angle = one_hot(0)
+    short_at_an_angle[1] = 0.5
+
+    save_vectors(db, [1, 2], [long_same_direction, short_at_an_angle])
+
+    # Cosine compares direction, so chunk 1 comes first. With "l2" (straight-line
+    # distance) chunk 2 would come first, since chunk 1 is far away in length.
+    assert search_vectors(db, query, limit=2) == [1, 2]
