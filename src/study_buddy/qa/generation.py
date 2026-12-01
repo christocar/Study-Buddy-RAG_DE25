@@ -9,6 +9,11 @@ an id the agent invents, that was not among the chunks, is dropped.
 No chunks at all means there is nothing to answer from. Then the agent is
 not called, and the answer says so straight away.
 
+The instructions are a versioned prompt (qa/prompts.py). They are fetched with
+logfire.var() for every question: with LOGFIRE_API_KEY set, the version served
+from your Logfire project is used, without it the text in the repo. The span
+"generate answer" records which version answered.
+
 The agent is created once, when the module is imported. defer_model_check
 waits with the model and its API key until the first question, so importing
 this module in CI needs no key. Tests swap the model with
@@ -17,23 +22,26 @@ generation_agent.override(model=TestModel(...)).
 
 import os
 
+import logfire
 from pydantic import BaseModel
 from pydantic_ai import Agent
 
 from study_buddy.models import Answer, Source
 from study_buddy.qa.agent import DEFAULT_MODEL
+from study_buddy.qa.prompts import (
+    GENERATION_INSTRUCTIONS,
+    GENERATION_PROMPT_NAME,
+    GENERATION_PROMPT_VERSION,
+    NO_ANSWER,
+)
 
-NO_ANSWER = "I don't know. The uploaded material doesn't cover this."
-
-INSTRUCTIONS = f"""
-You are Study Buddy, a study assistant. Answer the question using ONLY the
-numbered chunks you are given. Do not use any other knowledge.
-
-- Answer briefly and clearly, in the same language as the question.
-- In used_chunk_ids, list the chunk_id of every chunk your answer is based on.
-- If the chunks do not contain the answer, reply exactly: {NO_ANSWER}
-  and leave used_chunk_ids empty.
-"""
+# The prompt as a Logfire managed variable. The repo text is the default, so
+# it is used whenever Logfire has no value: no key, no network, or no version.
+generation_prompt = logfire.var(
+    name=GENERATION_PROMPT_NAME,
+    type=str,
+    default=GENERATION_INSTRUCTIONS,
+)
 
 
 class AgentReply(BaseModel):
@@ -46,7 +54,6 @@ class AgentReply(BaseModel):
 generation_agent = Agent(
     os.getenv("LLM_MODEL", DEFAULT_MODEL),
     output_type=AgentReply,
-    instructions=INSTRUCTIONS,
     defer_model_check=True,
 )
 
@@ -75,7 +82,23 @@ def generate(question: str, sources: list[Source]) -> Answer:
         return Answer(answer=NO_ANSWER, sources=[])
 
     prompt = f"Question: {question}\n\nChunks:\n\n{format_chunks(sources)}"
-    reply = generation_agent.run_sync(prompt).output
+
+    # The with block tags every span inside it with the prompt version Logfire
+    # served. The span adds the repo version and where the text came from:
+    # "code_default" means the repo text, anything else means Logfire.
+    with (
+        generation_prompt.get() as instructions,
+        logfire.span(
+            "generate answer",
+            prompt_name=GENERATION_PROMPT_NAME,
+            repo_prompt_version=GENERATION_PROMPT_VERSION,
+            logfire_prompt_version=instructions.version,
+            prompt_source=instructions.reason,
+        ),
+    ):
+        reply = generation_agent.run_sync(
+            prompt, instructions=instructions.value
+        ).output
 
     used = set(reply.used_chunk_ids)
     return Answer(
