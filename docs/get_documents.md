@@ -43,7 +43,7 @@ flowchart LR
 | `id` | `documents.id` | Unique and growing, but with gaps (rolled-back test runs also use up numbers) |
 | `filename` | `documents.filename` | |
 | `source_type` | `documents.source_type` | `txt`, `md`, `pdf` or `youtube` |
-| `status` | `documents.status` | `null` until ticket #56 writes it. Later `processing`, `ready` or `failed` |
+| `status` | `documents.status` | `ready` when the document is saved in both Postgres and LanceDB (ticket #56), otherwise `null` |
 | `created_at` | `documents.created_at` | No time zone. The database clock is UTC |
 
 The endpoint is **thin**: no SQL in `api/`. The SQL lives in `storage/`, as the repo guide says.
