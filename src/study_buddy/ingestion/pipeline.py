@@ -12,6 +12,8 @@ This is the ONLY place that writes to BOTH databases.
 
 The order of the entire flow is:
 1: load the file into a Document (Ticket #24)
+  1b: hash the Documents text. If the same text is already saved, return that
+  documents ID and stio here (Ticket #55)
 2: cut the Document into Chunks (Ticket #25)
 3: embed the chunk texts
 4: save the Document and its Chunks in Postgres that hands out the ids (Ticket #26)
@@ -24,12 +26,29 @@ AFTER postgres, then the chunks stay without vectors.
 Phase 3s reconciliation will find those chunks without vectors/vectors without chunks.
 """
 
+import hashlib
+
 from study_buddy.embedding.embed import embed_texts, get_embedding_client
 from study_buddy.ingestion.chunker import chunk_document
 from study_buddy.ingestion.loaders.router import load_file
 from study_buddy.models import Document
-from study_buddy.storage.postgres import get_connection, save_document
+from study_buddy.storage.postgres import (
+    find_document_by_hash,
+    get_connection,
+    save_document,
+)
 from study_buddy.storage.vector_store import get_vector_db, save_vectors
+
+
+# Function to hash our Documents
+def hash_document_text(document: Document) -> str:
+    """
+    returns the SHA-256 hash of the Documents text, all sections joined
+    as 64 hex chars. The same text always give us the same hash regardless
+    of whatever the file is called or where it came from (Ticket #55).
+    """
+    text = "\n".join(section.text for section in document.sections)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 # Function to ingest a complete and finished Document
@@ -41,7 +60,18 @@ def ingest_document(document: Document) -> int:
     Raises ValueError if the text is too short for a single chunk.
 
     (Less than MIN_SECTION_CHARS constant)
+
+    If a document with the same content is already saved, return that documents
+    id and saves nothing new (Ticket #55)
     """
+    # Step 1b: The same text again gives back the id of the saved document.
+    # The lookup comes before chunking and embedding. Duplicate costs no API call.
+    file_hash = hash_document_text(document)
+    with get_connection() as conn:
+        existing_id = find_document_by_hash(conn, file_hash)
+    if existing_id is not None:
+        return existing_id
+
     # Step 2: Document --> Chunks
     # In the chunk_index order (0, 1, 2, ..., 69, etc)
     chunks = chunk_document(document)
@@ -61,7 +91,7 @@ def ingest_document(document: Document) -> int:
 
     # Step 4: SAVE TO THE TRUTH FIRST(postgres).
     with get_connection() as conn:
-        document_id, chunk_ids = save_document(conn, document, chunks)
+        document_id, chunk_ids = save_document(conn, document, chunks, file_hash)
 
     # Step 5: LanceDB under the ids Postgres just gave out.
     save_vectors(get_vector_db(), chunk_ids, vectors)

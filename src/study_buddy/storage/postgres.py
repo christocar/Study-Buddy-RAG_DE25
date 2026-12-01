@@ -48,7 +48,10 @@ def get_connection() -> psycopg.Connection:
 
 
 def save_document(
-    conn: psycopg.Connection, document: Document, chunks: list[Chunk]
+    conn: psycopg.Connection,
+    document: Document,
+    chunks: list[Chunk],
+    file_hash: str | None = None,
 ) -> tuple[int, list[int]]:
     """
     Save a document and its chunks. Returns (document_id, chunk_ids), where
@@ -63,6 +66,10 @@ def save_document(
 
     Raises ValueError for an empty list: a document with no chunks has nothing
     to find later.
+
+    file_hash is the SHA-256 of the entire documents text(ticket #55),
+    ingest_document() always passes it. Defaults to None thats stored as
+    NULL, this way the tests here can save the same text more than once.
     """
     if not chunks:
         raise ValueError(f"Cannot save '{document.filename}': no chunks.")
@@ -74,8 +81,9 @@ def save_document(
     with conn.transaction():
         # Values go in as %s parameters, never into the SQL string with an f-string.
         document_id = conn.execute(
-            "INSERT INTO documents (filename, source_type) VALUES (%s, %s) RETURNING id",
-            (document.filename, document.source_type),
+            "INSERT INTO documents (filename, source_type, file_hash) "
+            "VALUES (%s, %s, %s) RETURNING id",
+            (document.filename, document.source_type, file_hash),
         ).fetchone()[0]
 
         chunk_ids = []
@@ -95,6 +103,23 @@ def save_document(
             chunk_ids.append(chunk_id)
 
     return document_id, chunk_ids
+
+
+# function for lookup of saved documents
+# Added for ticket #55 - Johnny
+def find_document_by_hash(conn: psycopg.Connection, file_hash: str) -> int | None:
+    """
+    Looks up a saved document by the hash of its text. Returns documents id or
+    None when no saved document has that hash.
+
+    Called by ingest_document() (ingestion/pipeline.py ticket #55) BEFORE
+    chunking and embedding. This way, a duplicate upload costs no API call.
+    """
+    row = conn.execute(
+        "SELECT id FROM documents WHERE file_hash = %s", (file_hash,)
+    ).fetchone()
+    # fetchone() returns None when no row matches, otherwise a tuple like (6,)
+    return row[0] if row else None
 
 
 def read_chunks_by_ids(conn: psycopg.Connection, chunk_ids: list[int]) -> list[Source]:
