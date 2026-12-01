@@ -10,6 +10,7 @@ import pytest
 
 from study_buddy.models import Answer, Chunk, Document, DocumentInfo, Section, Source
 from study_buddy.storage.postgres import (
+    find_document_by_hash,
     read_chunks_by_ids,
     read_documents,
     save_document,
@@ -293,3 +294,46 @@ def test_read_documents_result_fits_the_model(pg_conn):
     assert document.filename == "week1.txt"
     assert document.source_type == "txt"
     assert isinstance(document.created_at, datetime)
+
+
+# ========== FILE_HASH AND FIND_DOCUMENT_BY_HASH (ticket #55) ==========
+# Following same convention for splitting up tests + comments as best
+# as I can in the file - Johnny
+
+# 64 hex chars, the same length as a real SHA-256 hash
+HASH_J = "a" * 64
+
+
+# T21: The hash that save_document() gets is written in the documents row
+def test_save_writes_file_hash(pg_conn):
+    document_id, _ = save_document(pg_conn, make_document(), make_chunks(1), HASH_J)
+
+    row = pg_conn.execute(
+        "SELECT file_hash FROM documents WHERE id = %s", (document_id,)
+    ).fetchone()
+
+    assert row[0] == HASH_J
+
+
+# T22: A saved hash leads back to the id of its correct document
+def test_find_document_by_hash_return_saved_id(pg_conn):
+    document_id, _ = save_document(pg_conn, make_document(), make_chunks(1), HASH_J)
+
+    assert find_document_by_hash(pg_conn, HASH_J) == document_id
+
+
+# T23: A hash that hasn't been saved gives None,
+# another document with a different hash is in the table should also give None
+def test_find_document_by_hash_unknown_give_none(pg_conn):
+    save_document(pg_conn, make_document(), make_chunks(1), HASH_J)
+
+    assert find_document_by_hash(pg_conn, "b" * 64) is None
+
+
+# T24: The same hash twice gets refused by UNIQUE on file_hash, the last guard
+# we have when two uploads of the exact same txt pass the lookup at the same moment.
+def test_same_hash_twice_gets_refused(pg_conn):
+    save_document(pg_conn, make_document("j.txt"), make_chunks(1), HASH_J)
+
+    with pytest.raises(psycopg.errors.UniqueViolation, match="file_hash"):
+        save_document(pg_conn, make_document("k.txt"), make_chunks(1), HASH_J)
