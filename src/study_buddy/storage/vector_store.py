@@ -98,3 +98,15 @@ def search_vectors(
         .to_list()
     )
     return [row["chunk_id"] for row in rows]
+
+
+# Function to read chunk id of every vector, see docstring
+def read_vector_ids(db: lancedb.DBConnection) -> set[int]:
+    """
+    Reads the chunk id of every vector. An empty table gives an empty set.
+
+    Called by the reconciliation (storage/reconcile.py, ticket #88), which
+    compares these ids with the chunk ids in Postgres.
+    """
+    table = _get_table(db).to_arrow()
+    return set(table.column("chunk_id").to_pylist())

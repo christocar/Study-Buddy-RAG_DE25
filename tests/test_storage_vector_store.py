@@ -3,7 +3,12 @@
 import pytest
 
 from study_buddy.embedding.constants import EMBEDDING_DIM
-from study_buddy.storage.vector_store import get_vector_db, save_vectors, search_vectors
+from study_buddy.storage.vector_store import (
+    get_vector_db,
+    read_vector_ids,
+    save_vectors,
+    search_vectors,
+)
 
 
 def one_hot(position: int) -> list[float]:
@@ -62,3 +67,13 @@ def test_search_ranks_by_direction_not_by_length(db):
     # Cosine compares direction, so chunk 1 comes first. With "l2" (straight-line
     # distance) chunk 2 would come first, since chunk 1 is far away in length.
     assert search_vectors(db, query, limit=2) == [1, 2]
+
+
+def test_read_vector_ids_gives_every_saved_chunk_id(db):
+    save_vectors(db, [10, 20, 30], [one_hot(0), one_hot(1), one_hot(2)])
+
+    assert read_vector_ids(db) == {10, 20, 30}
+
+
+def test_read_vector_ids_in_empty_table_gives_empty_set(db):
+    assert read_vector_ids(db) == set()

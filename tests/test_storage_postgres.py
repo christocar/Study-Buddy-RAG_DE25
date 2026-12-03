@@ -11,6 +11,7 @@ import pytest
 from study_buddy.models import Answer, Chunk, Document, DocumentInfo, Section, Source
 from study_buddy.storage.postgres import (
     find_document_by_hash,
+    read_chunk_ids,
     read_chunks_by_ids,
     read_documents,
     save_document,
@@ -337,3 +338,12 @@ def test_same_hash_twice_gets_refused(pg_conn):
 
     with pytest.raises(psycopg.errors.UniqueViolation, match="file_hash"):
         save_document(pg_conn, make_document("k.txt"), make_chunks(1), HASH_J)
+
+
+# # T25: every saved chunk id is among the ids read back
+def test_read_chunk_ids_includes_the_saved_chunks(pg_conn):
+    _, chunk_ids = save_document(pg_conn, make_document(), make_chunks(2))
+
+    # The local database can hold chunks from earlier uploads too.
+    # <= checks that the two new ids are among them.
+    assert set(chunk_ids) <= read_chunk_ids(pg_conn)

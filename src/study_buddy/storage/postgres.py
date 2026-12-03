@@ -198,3 +198,16 @@ def read_documents(conn: psycopg.Connection) -> list[DocumentInfo]:
             "FROM documents "
             "ORDER BY created_at DESC, id DESC"
         ).fetchall()
+
+
+# Function to just read our id of every chunk, see docstring
+def read_chunk_ids(conn: psycopg.Connection) -> set[int]:
+    """
+    Read the id of every chunk. An empty table gives an empty set.
+
+    Called by the reconciliation (storage/reconcile.py, ticket #88), which
+    compares these ids with the chunk ids in LanceDB.
+    """
+    rows = conn.execute("SELECT id FROM chunks").fetchall()
+    # fetchall() returns a list of tuples like [(1,), (2,)]
+    return {row[0] for row in rows}
