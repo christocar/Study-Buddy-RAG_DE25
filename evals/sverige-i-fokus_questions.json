@@ -1,0 +1,152 @@
+[
+  {
+    "id": "aira_01",
+    "question": "Vad heter Sveriges sydligaste punkt?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Sveriges sydligaste punkt heter Smygehuk.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "till den sydligaste punkten, Smygehuk."}
+    ]
+  },
+  {
+    "id": "aira_02",
+    "question": "Vad betyder segregation?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Att människor lever åtskilda, till exempel beroende på hur mycket pengar de tjänar eller vilken etnisk bakgrund de har.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "Segregation innebär bland annat att människor lever åtskilda beroende"}
+    ]
+  },
+  {
+    "id": "aira_03",
+    "question": "Hur många ledamöter har riksdagen?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Riksdagen har 349 ledamöter.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "Riksdagen har 349 ledamöter"}
+    ]
+  },
+  {
+    "id": "aira_04",
+    "question": "Hur stor andel av rösterna måste ett parti få för att komma in i riksdagen?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Ett parti måste få minst fyra procent av rösterna.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "För att ett parti ska komma in i riksdagen måste det få minst fyra procent"}
+    ]
+  },
+  {
+    "id": "aira_05",
+    "question": "Vad ger allemansrätten alla möjlighet till?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Allemansrätten ger alla möjlighet att vara i naturen oavsett vem som äger marken.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "ger alla möjlighet att vara i naturen oavsett vem som äger marken."}
+    ]
+  },
+  {
+    "id": "aira_06",
+    "question": "Hur länge kan en person som är anhållen hållas inlåst?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Den misstänkte kan hållas inlåst i upp till 72 timmar.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "Den misstänkte kan då hållas inlåst i upp till 72 timmar."}
+    ]
+  },
+  {
+    "id": "aira_07",
+    "question": "Vilka tre medieföretag kallas för public service i Sverige?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Sveriges Radio (SR), Sveriges Television (SVT) och Utbildningsradion (UR).",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "SR, SVT och UR kallas för public service."}
+    ]
+  },
+  {
+    "id": "aira_08",
+    "question": "Vilka är de nationella minoritetsspråken i Sverige?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Jiddisch, romani chib, samiska, finska och meänkieli.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "jiddisch, romani chib, samiska, finska och meänkieli"}
+    ]
+  },
+  {
+    "id": "aira_09",
+    "question": "Vad betyder skuldsanering?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Att personer med stora skulder får hjälp att få ordning på sin ekonomi.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "skulder att få ordning på ekonomin, det kallas för skuldsanering."}
+    ]
+  },
+  {
+    "id": "aira_10",
+    "question": "För barn i vilken ålder finns grundskolor i alla kommuner?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "För barn mellan 6 och 16 år.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "mellan 6 och 16 år. Dessutom finns det gymnasieskolor"}
+    ]
+  },
+  {
+    "id": "aira_11",
+    "question": "Vem formulerade idén om folkhemmet?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Per Albin Hansson, partiledare för Socialdemokraterna, formulerade idén 1928.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "1928 formulerade partiledaren för Socialdemokraterna, Per Albin Hansson,"}
+    ]
+  },
+  {
+    "id": "aira_12",
+    "question": "Vad var målet med miljonprogrammet?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Målet var att bygga en miljon bostäder på tio år.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "Målet var att bygga en miljon bostäder på tio år."}
+    ]
+  },
+  {
+    "id": "aira_13",
+    "question": "Mellan vilka åldrar kan man bli tvungen att hjälpa till att försvara Sverige?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Alla som bor i Sverige och är mellan 16 och 70 år kan bli tvungna att hjälpa till.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "Sverige och är mellan 16 och 70 år kan bli tvungna att hjälpa till"}
+    ]
+  },
+  {
+    "id": "aira_14",
+    "question": "Vilken religion beskrivs som den minsta av världsreligionerna?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Judendom beskrivs som den minsta av världsreligionerna.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "Judendom är den minsta av världsreligionerna."}
+    ]
+  },
+  {
+    "id": "aira_15",
+    "question": "När firas midsommarafton i Sverige?",
+    "language": "sv",
+    "type": "answerable",
+    "expected_answer": "Midsommarafton firas alltid på en fredag mellan 19 juni och 25 juni.",
+    "expected_sources": [
+      {"filename": "sverige-i-fokus.pdf", "phrase": "Midsommarafton firas alltid på en fredag mellan 19 juni och 25 juni."}
+    ]
+  }
+]
