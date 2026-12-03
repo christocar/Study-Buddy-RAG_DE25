@@ -44,3 +44,17 @@ docker compose logs -f backend   # Follow the backend's logs (Ctrl+C to stop fol
 docker compose ps             # What's running?
 docker compose down           # Stop and remove the containers (your data volumes stay)
 ```
+
+
+- **Check that Postgres and LanceDB agree (reconciliation):** (more in `docs/reconciliation.md`)
+
+```bash
+docker compose exec backend uv run --no-sync python -m study_buddy.storage.reconcile   
+# Inside the backend container. Two empty lists = every chunk has its vector
+```
+Or run this command to check how many chunks each DB contians:
+```bash
+docker compose exec backend uv run --no-sync python -c "from study_buddy.storage.postgres import get_connection, read_chunk_ids; from study_buddy.storage.vector_store import get_vector_db, read_vector_ids; print(len(read_chunk_ids(get_connection())), len(read_vector_ids(get_vector_db())))"
+
+# Inside the backend container. Two matching numbers = exact number of chunks in both our DBs
+```
