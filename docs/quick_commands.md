@@ -72,4 +72,6 @@ docker compose exec backend uv run --no-sync python -m study_buddy.storage.recon
 docker compose cp evals backend:/app/evals
 docker compose exec -T backend uv run --no-sync python -m study_buddy.qa.retrieval_eval > evals/results/$(date +%F).txt
 # Inside the backend container. The run is saved in evals/results/ with today's date
+docker compose exec -T backend uv run --no-sync python -m study_buddy.qa.answer_eval > evals/results/answers_$(date +%F).txt
+# The answers for the group to score, saved next to the retrieval run
 ```
