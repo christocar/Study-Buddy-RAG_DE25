@@ -1,0 +1,57 @@
+golden set, 2026-12-04, k=10, chunk_size=1000, chunk_overlap=200
+
+christoffer_01 rank  1  När framfördes God Save the King offentligt för första gången?
+christoffer_02 rank  1  In which collection were the words of the anthem first printed?
+christoffer_03 rank  1  Vad heter sången när monarken är en kvinna?
+christoffer_04 rank  1  Who prepared the version of the anthem used at Drury Lane?
+christoffer_05 rank  1  Vilken nyhet fick orkesterledaren att arrangera sången 1745?
+christoffer_06 rank  1  Which composer used the tune in his Occasional Oratorio, and when?
+christoffer_07 rank  1  Är nationalsången fastställd genom lag?
+christoffer_08 rank  1  How many verses are usually sung on official occasions?
+christoffer_09 rank  2  I vilket land är God Save the King en av två nationalsånger?
+christoffer_10 rank  2  Name three famous composers who have used the tune in their own music.
+christoffer_11 rank  3  Vem skrev musiken till God Save the King?
+christoffer_12 rank  1  According to the first verse, what should God send the King?
+johnny_01      rank  1  What is a DAG and what does it mean?
+johnny_02      rank  6  What does CI/CD mean and what does it do?
+johnny_03      rank  -  Is it possible to deploy to AWS or GCP instead of Azure?
+johnny_05      rank  -  What kind of file do I use to write a CI/CD pipeline?
+johnny_08      rank  4  What does a GitHub Actions workflow contain?
+johnny_09      rank  2  How do you protect the main branch on GitHub?
+johnny_10      rank  1  What does pre-commit do?
+johnny_11      rank  1  Why do the web app and the Azure service plan need to be in the same location?
+johnny_12      rank  3  Vilka Azure-tjänster kör backenden och frontenden i lektionen?
+johnny_13      rank  1  Hur vet webbappen att det finns en ny frontend-image?
+johnny_14      rank  2  Vad används OIDC till i deployen?
+johnny_15      rank  1  Why is the role assignment scoped to the resource group and not to the subscription?
+indira_01      rank  1  Vad betyder namnet Lucia?
+indira_02      rank  1  När dog helgonet Lucia från Syrakusa?
+indira_03      rank  1  Vem var den första kända lucian med ljus i håret?
+indira_04      rank  1  Vilket år började man fira Lucia på Skansen?
+indira_05      rank  1  Vilken tidning gjorde Lucia till en tävling, och vilket år?
+indira_06      rank  1  Vad föreställer stjärngossarna?
+indira_07      rank  1  När började man använda saffran i lussekatter?
+indira_08      rank  1  Varför spreds luciatraditionen till Danmark år 1944?
+indira_11      rank  1  När och var finns den äldsta kända uppgiften om en vitklädd lucia i Sverige?
+aira_01        rank  1  Vad heter Sveriges sydligaste punkt?
+aira_02        rank  1  Vad betyder segregation?
+aira_03        rank  1  Hur många ledamöter har riksdagen?
+aira_04        rank  1  Hur stor andel av rösterna måste ett parti få för att komma in i riksdagen?
+aira_05        rank  1  Vad ger allemansrätten alla möjlighet till?
+aira_06        rank  1  Hur länge kan en person som är anhållen hållas inlåst?
+aira_07        rank  1  Vilka tre medieföretag kallas för public service i Sverige?
+aira_08        rank  1  Vilka är de nationella minoritetsspråken i Sverige?
+aira_09        rank  1  Vad betyder skuldsanering?
+aira_10        rank  1  För barn i vilken ålder finns grundskolor i alla kommuner?
+aira_11        rank  1  Vem formulerade idén om folkhemmet?
+aira_12        rank  1  Vad var målet med miljonprogrammet?
+aira_13        rank  1  Mellan vilka åldrar kan man bli tvungen att hjälpa till att försvara Sverige?
+aira_14        rank  1  Vilken religion beskrivs som den minsta av världsreligionerna?
+aira_15        rank  1  När firas midsommarafton i Sverige?
+
+golden set: 48 questions
+  hit_rate@1     0.79
+  hit_rate@3     0.92
+  hit_rate@5     0.94
+  hit_rate@10    0.96
+  mrr@10         0.86
