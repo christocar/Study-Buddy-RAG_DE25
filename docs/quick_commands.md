@@ -52,9 +52,26 @@ docker compose down           # Stop and remove the containers (your data volume
 docker compose exec backend uv run --no-sync python -m study_buddy.storage.reconcile   
 # Inside the backend container. Two empty lists = every chunk has its vector
 ```
-Or run this command to check how many chunks each DB contians:
+Or run this command to check how many chunks each DB contains:
 ```bash
 docker compose exec backend uv run --no-sync python -c "from study_buddy.storage.postgres import get_connection, read_chunk_ids; from study_buddy.storage.vector_store import get_vector_db, read_vector_ids; print(len(read_chunk_ids(get_connection())), len(read_vector_ids(get_vector_db())))"
 
 # Inside the backend container. Two matching numbers = exact number of chunks in both our DBs
+```
+
+
+- **Retrieval eval, hit rate and MRR:** (start from empty stores, so every run gives the same numbers)
+
+```bash
+docker compose down -v        # Deletes Postgres AND LanceDB data - every uploaded document is gone
+docker compose up -d --build
+# Upload the four documents in evals/ on the upload page:
+# lucia.txt, god_save_the_king.txt, lecture_14_ci_cd.txt and sverige-i-fokus.pdf
+docker compose exec backend uv run --no-sync python -m study_buddy.storage.reconcile
+# Two empty lists = both stores have the same chunks
+docker compose cp evals backend:/app/evals
+docker compose exec -T backend uv run --no-sync python -m study_buddy.qa.retrieval_eval > evals/results/$(date +%F).txt
+# Inside the backend container. The run is saved in evals/results/ with today's date
+docker compose exec -T backend uv run --no-sync python -m study_buddy.qa.answer_eval > evals/results/answers_$(date +%F).txt
+# The answers for the group to score, saved next to the retrieval run
 ```
