@@ -18,32 +18,3 @@ services:
     image: study-buddy-backend:v1
 
   frontend:
-    container_name: study-buddy-frontend
-    # platform: linux/amd64
-    build:
-      context: .
-      dockerfile: docker/Dockerfile.frontend
-    ports:
-      - "8501:8501"
-    depends_on:
-      - backend
-    environment:
-      - API_URL=http://backend:8000 # inside docker the backend is called "backend"
-    image: study-buddy-frontend:v1
-
-  postgres:
-    container_name: study-buddy-postgres
-    image: postgres:18
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes:
-      - postgres_data:/var/lib/postgresql
-      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
-
-volumes:
-  postgres_data:
-  lancedb_data:
