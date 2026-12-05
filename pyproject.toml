@@ -40,6 +40,7 @@ dev = [
 ]
 frontend = [
     "httpx>=0.28.1",
+    "pydantic-settings>=2.16.3",
     "streamlit>=1.67.0",
 ]
 
