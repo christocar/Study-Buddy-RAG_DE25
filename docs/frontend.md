@@ -11,9 +11,14 @@ LIST    3_Documents.py → api_client.list_documents() → GET /documents → re
 
 - **All backend calls go in `api_client.py`.** Pages never use `httpx` themselves.
 - **Endpoints with blocking work are plain `def`**, not `async def`, so the backend doesn't freeze.
-- **Pages read plain dicts**, not `models.py`. The frontend container has no Pydantic.
+- **Pages read plain dicts**, not `models.py`. The frontend never imports backend code.
+- **Settings live in `config.py`** (pydantic-settings): `API_URL` and the optional `API_KEY`, checked when the page starts.
 - **New file type?** Add it to `LOADERS` in the backend _and_ to `type=[...]` in `1_Upload.py`.
 - **New page?** Put it in `frontend/pages/`. The number sets the sidebar order.
+
+## API key
+
+Every call except `/health` sends `X-API-Key` when `API_KEY` is set (#94). No key: no header, and the backend check is off, so local runs work as before. A key must be at least 32 characters, or the frontend won't start.
 
 ## Known issue
 
