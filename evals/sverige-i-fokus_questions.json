@@ -148,5 +148,29 @@
     "expected_sources": [
       {"filename": "sverige-i-fokus.pdf", "phrase": "Midsommarafton firas alltid på en fredag mellan 19 juni och 25 juni."}
     ]
+  },
+  {
+    "id": "aira_16",
+    "question": "Vad kostar ett svenskt pass?",
+    "language": "sv",
+    "type": "no_answer",
+    "expected_answer": "Says it does not know because the material does not cover it, in the language of the question. No sources.",
+    "expected_sources": []
+  },
+  {
+    "id": "aira_17",
+    "question": "Vilket år blev Sverige medlem i FN?",
+    "language": "sv",
+    "type": "no_answer",
+    "expected_answer": "Says it does not know because the material does not cover it, in the language of the question. No sources.",
+    "expected_sources": []
+  },
+  {
+    "id": "aira_18",
+    "question": "Hur många ledamöter har kommunfullmäktige?",
+    "language": "sv",
+    "type": "no_answer",
+    "expected_answer": "Says it does not know because the material does not cover it, in the language of the question. No sources.",
+    "expected_sources": []
   }
 ]
