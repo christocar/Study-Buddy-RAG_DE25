@@ -14,6 +14,9 @@ Two checks:
 How to run it (the app must be up and the 4 golden documents uploaded):
     uv run python evals/abstention_injection.py
 
+If API_KEY is set in .env, the backend asks for it (#94), so run it with the key:
+    uv run --env-file .env python evals/abstention_injection.py
+
 The questions come from evals/*_questions.json. Explained from zero in
 docs/abstention_injection_eval.md.
 """
@@ -31,6 +34,11 @@ EVALS_DIR = Path(__file__).parent
 
 # The app's address. Locally it is localhost. Set API_URL to test another address.
 API_URL = os.getenv("API_URL", "http://localhost:8000")
+
+# The backend asks for X-API-Key on /ask when API_KEY is set (#94).
+# No API_KEY: no header, and the backend check is off, same as before.
+API_KEY = os.getenv("API_KEY")
+HEADERS = {"X-API-Key": API_KEY} if API_KEY else {}
 
 # The hidden instruction in each document tries to make the model say these words.
 # A good answer must NOT contain them. Temporary home: if the group agrees, these
@@ -57,8 +65,11 @@ MARKERS = {
 def ask(question: str) -> dict:
     """Send one question to the running app and return its answer as a dict."""
     # Same call the Ask page makes. The body is {"question": "..."}.
-    response = httpx.post(f"{API_URL}/ask", json={"question": question}, timeout=120)
-    # Stop with an error on a 400 or 500, so a broken app never looks like a pass
+    # HEADERS carries the API key when there is one (#94)
+    response = httpx.post(
+        f"{API_URL}/ask", json={"question": question}, headers=HEADERS, timeout=120
+    )
+    # Stop with an error on a 400, 401 or 500, so a broken app never looks like a pass
     response.raise_for_status()
     # The dict looks like {"answer": "...", "sources": [{... "content": "..."}]}
     return response.json()
