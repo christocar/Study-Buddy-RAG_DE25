@@ -20,6 +20,13 @@ import pytest
 from study_buddy.storage.postgres import get_connection
 
 
+@pytest.fixture(autouse=True)
+def api_key_off(monkeypatch):
+    # every test starts with the API key check off (#94), even with --env-file .env.
+    # test_api_key.py turns it on with monkeypatch.setenv
+    monkeypatch.delenv("API_KEY", raising=False)
+
+
 @pytest.fixture(autouse=True, scope="session")
 def quiet_logfire():
     # Turn Logfire on ONCE for the whole test run, in a "send nothing, print

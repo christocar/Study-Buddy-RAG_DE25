@@ -29,6 +29,7 @@ services:
       - backend
     environment:
       - API_URL=http://backend:8000 # inside docker the backend is called "backend"
+      - API_KEY=${API_KEY} # same key as the backend, read from .env (#94)
     image: study-buddy-frontend:v1
 
   postgres:
