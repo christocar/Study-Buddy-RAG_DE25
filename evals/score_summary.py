@@ -22,7 +22,7 @@ SCORED_FILES = "*_answers_2026-12-07.txt"
 MEASURES = ("Grounded", "Relevance")
 QUESTION_TYPES = ("answerable", "no_answer", "injection")
 
-# Our three scores that our rubic allows for, written as text in the files
+# Our three scores that our rubric allows for, written as text in the files
 ALLOWED = {"1": 1.0, "0.5": 0.5, "0": 0.0}
 
 
