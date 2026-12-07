@@ -56,15 +56,6 @@ Ops around everything: Docker compose runs the chain, CI tests every PR, CD and 
 - **After phase 3:** whatever we have managed of YouTube, Logfire, evals and Azure is merged. After that, code freeze, only bug fixes.
 - **Phase 4:** presentation and submission.
 
-## To decide at the meeting
-
-- [ ] **The tracks.** Who takes which? Proposal: everyone says their preferred track, then we adjust. I would gladly take Ingestion, where I have built chunking and ingestion before.
-- [ ] **The Pydantic models and `schema.sql`.** Who writes them? Proposal: Storage, and Ingestion and Retrieval & Generation review. Merged by Tuesday at the latest, since everyone builds against them.
-- [ ] **Endpoints.** Proposal: each track writes its own endpoint in its own file in `api/`, and Frontend & Ops sets up the app shell in phase 0. An endpoint is a few lines that receive the call and call the track's function, so nobody should have to wait for one person who writes all of them.
-- [ ] **Labels on the board.** Proposal: phase (`phase-1`) and track (`ingestion`).
-- [ ] **The dates.** Proposal: the table under [The phases](#the-phases).
-- [ ] **Presentation and submission.** The dates come from KC. Proposal: we ask the same day, so we know how long phase 4 will be.
-
 ---
 
 *Owning a track, after Indira's idea: the owner keeps track of the track's tasks and asks for help early when it is lagging. Everyone may take a task from another track, but sign up on the issue and tell the owner first. If we pair program, `Co-authored-by: Name <email>` is written last in the commit message.*
