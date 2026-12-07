@@ -9,3 +9,5 @@ data/
 scratch/
 tests/
 docs/
+# terraform.tfvars and terraform.tfstate hold our keys in plain text
+terraform/
