@@ -1,6 +1,5 @@
 # backend.tf
-# FastAPI in a CONTAINER APP, with Postgres as a SIDECAR in the same app.
-# The two containers share a network, so the backend reaches Postgres on localhost.
+# FastAPI in a CONTAINER APP. Postgres is a managed server, see postgres.tf.
 
 locals {
   # The keys from app_env the backend needs. plan STOPS if one is missing.
@@ -22,25 +21,30 @@ locals {
   ]
 
   all_backend_keys = concat(local.backend_keys, local.logfire_keys)
-
-  # The keys the Postgres sidecar needs to create the database and its user
-  postgres_keys = ["POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD"]
 }
 
 # ===== ENVIRONMENT =====
 # The counterpart to our docker compose. No Log Analytics workspace, logs are streaming only.
+# This subscription gets an EXPRESS environment even with the Consumption profile named.
+# The profile is kept so plan stays quiet, since Azure reports it either way.
 resource "azurerm_container_app_environment" "main" {
   name                = "cae-study-buddy"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
+
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
 }
 
-# ===== BACKEND + POSTGRES =====
+# ===== BACKEND =====
 resource "azurerm_container_app" "backend" {
   name                         = "study-buddy-backend"
   resource_group_name          = azurerm_resource_group.main.name
   container_app_environment_id = azurerm_container_app_environment.main.id
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
 
   identity {
     type         = "UserAssigned"
@@ -62,12 +66,11 @@ resource "azurerm_container_app" "backend" {
   }
 
   template {
-    # Exactly one replica: Postgres and LanceDB live in the container.
-    # Zero would empty them, two would give two separate databases.
+    # Exactly one replica: LanceDB lives in the container.
+    # Zero would empty it, two would give two separate vector stores.
     min_replicas = 1
     max_replicas = 1
 
-    # ===== BACKEND: FastAPI on port 8000 =====
     container {
       name   = "backend"
       image  = local.backend_image
@@ -77,7 +80,7 @@ resource "azurerm_container_app" "backend" {
       # Same role as "environment:" in docker compose
       env {
         name  = "POSTGRES_HOST"
-        value = "localhost"
+        value = azurerm_postgresql_flexible_server.main.fqdn
       }
       env {
         name  = "POSTGRES_PORT"
@@ -91,23 +94,6 @@ resource "azurerm_container_app" "backend" {
       # The secrets as environment variables, with the same names as in .env
       dynamic "env" {
         for_each = toset(local.all_backend_keys)
-        content {
-          name        = env.value
-          secret_name = lower(replace(env.value, "_", "-"))
-        }
-      }
-    }
-
-    # ===== POSTGRES: sidecar with schema.sql built in =====
-    # No volume: the data is emptied when the app restarts, like LanceDB.
-    container {
-      name   = "postgres"
-      image  = local.postgres_image
-      cpu    = 0.5
-      memory = "1Gi"
-
-      dynamic "env" {
-        for_each = toset(local.postgres_keys)
         content {
           name        = env.value
           secret_name = lower(replace(env.value, "_", "-"))
@@ -134,6 +120,12 @@ resource "azurerm_container_app" "backend" {
     ignore_changes = [template[0].container[0].image]
   }
 
-  # The images must be in the registry, and the identity must be allowed to pull them
-  depends_on = [terraform_data.images, azurerm_role_assignment.acr_pull]
+  # The image must be in the registry, the identity must be allowed to pull it,
+  # and the database must exist before the backend starts using it
+  depends_on = [
+    terraform_data.images,
+    azurerm_role_assignment.acr_pull,
+    azurerm_postgresql_flexible_server_database.app,
+    azurerm_postgresql_flexible_server_firewall_rule.azure_services,
+  ]
 }
