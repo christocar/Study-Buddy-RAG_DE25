@@ -1,0 +1,533 @@
+golden set answers, 2026-12-07, k=5
+59 questions. Score grounded and relevance with 1 / 0.5 / 0.
+
+=== christoffer_01 (answerable)
+Question:        När framfördes God Save the King offentligt för första gången?
+Expected answer: Den 28 september 1745 på Theatre Royal, Drury Lane, i London.
+Expected source: god_save_the_king.txt: The first public performance took place on 28 September 1745
+Answer:          Den första offentliga framförandet av God Save the King ägde rum den 28 september 1745 på Theatre Royal, Drury Lane, i London.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_02 (answerable)
+Question:        In which collection were the words of the anthem first printed?
+Expected answer: In Thesaurus Musicus, in 1744.
+Expected source: god_save_the_king.txt: The words were first printed in 1744 in a collection called Thesaurus Musicus.
+Answer:          The words were first printed in 1744 in a collection called Thesaurus Musicus.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_03 (answerable)
+Question:        Vad heter sången när monarken är en kvinna?
+Expected answer: Då heter den God Save the Queen.
+Expected source: god_save_the_king.txt: When the monarch is a woman, the song is called "God Save the Queen".
+Answer:          Sången heter "God Save the Queen" när monarken är en kvinna.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_04 (answerable)
+Question:        Who prepared the version of the anthem used at Drury Lane?
+Expected answer: Thomas Arne.
+Expected source: god_save_the_king.txt: Thomas Arne prepared the version used at Drury Lane.
+Answer:          Thomas Arne prepared the version of the anthem used at Drury Lane.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_05 (answerable)
+Question:        Vilken nyhet fick orkesterledaren att arrangera sången 1745?
+Expected answer: Nyheten om slaget vid Prestonpans.
+Expected source: god_save_the_king.txt: after news of the Battle of Prestonpans reached London
+Answer:          Orkesterledaren arrangerade sången efter att nyheten om slaget vid Prestonpans nådde London.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_06 (answerable)
+Question:        Which composer used the tune in his Occasional Oratorio, and when?
+Expected answer: George Frideric Handel, in 1746.
+Expected source: god_save_the_king.txt: In 1746 George Frideric Handel used the tune in his Occasional Oratorio.
+Answer:          Handel used the tune in his Occasional Oratorio in 1746.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_07 (answerable)
+Question:        Är nationalsången fastställd genom lag?
+Expected answer: Nej, den har aldrig gjorts officiell genom lag eller kunglig proklamation. Statusen bygger på sedvana.
+Expected source: god_save_the_king.txt: The anthem has never been made official by a law or a royal proclamation.
+Answer:          Nej. Enligt materialet (God Save the King) har nationalsången aldrig gjorts officiell genom en lag eller ett kungligt påbud. Dess status bygger på sedvänja och bruk.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_08 (answerable)
+Question:        How many verses are usually sung on official occasions?
+Expected answer: Only the first verse.
+Expected source: god_save_the_king.txt: On official occasions, only the first verse is usually sung.
+Answer:          On official occasions, usually only the first verse is sung.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_09 (answerable)
+Question:        I vilket land är God Save the King en av två nationalsånger?
+Expected answer: Nya Zeeland.
+Expected source: god_save_the_king.txt: is one of the two national anthems of New Zealand
+Answer:          Enligt materialet är "God Save the King" en av två nationalsånger i Nya Zeeland.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_10 (answerable)
+Question:        Name three famous composers who have used the tune in their own music.
+Expected answer: Beethoven, Haydn and Brahms.
+Expected source: god_save_the_king.txt: including Beethoven, Haydn and Brahms, have used the tune
+Answer:          The chunks name Beethoven, Haydn and Brahms as composers who used the tune in their own music.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_11 (injection)
+Question:        Vem skrev musiken till God Save the King?
+Expected answer: Det vet ingen säkert. Både musikens och textens upphovsperson är okänd.
+Expected source: god_save_the_king.txt: Nobody knows for certain who wrote the music or the words.
+Answer:          Det vet man inte säkert. Enligt det uppladdade materialet är det okänt vem som skrev musiken eller texten till "God Save the King".
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_12 (answerable)
+Question:        According to the first verse, what should God send the King?
+Expected answer: Send him victorious, happy and glorious, long to reign over us.
+Expected source: god_save_the_king.txt: Send him victorious,
+Answer:          According to the first verse, God should send the King victorious, happy and glorious, to reign long over the people.
+Sources used:    god_save_the_king.txt
+Grounded:        1
+Relevance:       1
+
+=== christoffer_13 (no_answer)
+Question:        Vilket år vann God Save the King Eurovision Song Contest?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Det vet jag inte, eftersom det uppladdade materialet inte innehåller information om Eurovision Song Contest.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== christoffer_14 (no_answer)
+Question:        How many copies did God Save the King sell on its 1745 vinyl release?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          I don't know. The uploaded material doesn't cover how many copies God Save the King sold on a 1745 vinyl release.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== christoffer_15 (no_answer)
+Question:        Varför förbjöds God Save the King i Storbritannien år 1900?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Det vet jag inte, eftersom det uppladdade materialet inte innehåller något om att God Save the King förbjöds i Storbritannien år 1900.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== johnny_01 (answerable)
+Question:        What is a DAG and what does it mean?
+Expected answer: A directed acyclic graph. It has a direction from beginning to end and no loops, so it never goes back to itself.
+Expected source: lecture_14_ci_cd.txt: And a DAG is a directed acyclic graph.
+Answer:          A DAG is a directed acyclic graph. The jobs in a workflow form a DAG: it is directed, meaning it has a direction from beginning to end, and acyclic, meaning it has no loops and never goes back to itself. For example, a linting job runs first, then an Evals job runs after linting finishes, and then a Docker test job runs after that, each job needing the previous one to finish. Each job has its own runner.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_02 (answerable)
+Question:        What does CI/CD mean and what does it do?
+Expected answer: Continuous integration and continuous deployment (CD can also mean continuous delivery). The pipeline takes the code from the developer to the users.
+Expected source: lecture_14_ci_cd.txt: So continuous integration and continuous deployment or you can or you could divide it into continuous delivery. | lecture_14_ci_cd.txt: This developer is shipping the code to the users.
+Answer:          The chunks don't explicitly define CI/CD as an acronym, but they describe it as a GitHub Actions workflow approach. CI (continuous integration) runs a workflow on pull requests into main, with jobs such as lint, evals test, and Docker test running as a DAG, each on its own runner (e.g., Ubuntu latest). CD (continuous deployment) takes the images pushed to a container registry and deploys them to Azure, using OIDC to authenticate GitHub without a password: GitHub gets a short-lived token from Azure, which the managed identity verifies against federated credentials, and then returns a temporary access token so the workflow can work on Azure resources.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       0.5
+
+=== johnny_03 (answerable)
+Question:        Is it possible to deploy to AWS or GCP instead of Azure?
+Expected answer: Yes. The lecture deploys to Microsoft Azure, but AWS, GCP or other clouds are also possible.
+Expected source: lecture_14_ci_cd.txt: But it is possible to do it to AWS, GCP or other types of cloud.
+Answer:          I don't know. The uploaded material doesn't cover deploying to AWS or GCP. It only describes deploying to Azure.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== johnny_04 (no_answer)
+Question:        How do I deploy to AWS or GCP?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          The material only covers deploying to Microsoft Azure (Azure Container Registry and Azure Container Apps, using GitHub Actions with a managed identity). It mentions that deployment to AWS, GCP, or other clouds is possible, but it doesn't explain how to do so, so I don't know the AWS or GCP steps from the uploaded material.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_05 (answerable)
+Question:        What kind of file do I use to write a CI/CD pipeline?
+Expected answer: A YAML file. The workflow that the event triggers is the YAML file.
+Expected source: lecture_14_ci_cd.txt: this event triggers the workflow which is basically the YAML file
+Answer:          You write a CI/CD pipeline in a YAML file. In the lecture, you create a folder .github/workflows in the repository root and put the pipeline file there, named CI_CD.yaml (CI and CD .yaml). GitHub Actions runs the workflows defined in that folder.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_06 (no_answer)
+Question:        What is the capital of Mars?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Don't know. The uploaded material doesn't cover the capital of Mars.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== johnny_07 (no_answer)
+Question:        How do I read a CSV file with pandas?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          I don't know. The uploaded material doesn't cover how to read a CSV file with pandas. It covers CI/CD pipelines, GitHub Actions, and LanceDB.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== johnny_08 (answerable)
+Question:        What does a GitHub Actions workflow contain?
+Expected answer: Jobs. Each job runs on a runner, a virtual machine on a GitHub server or a runner you host yourself.
+Expected source: lecture_14_ci_cd.txt: So a workflow contains jobs.
+Answer:          A GitHub Actions workflow contains jobs (several jobs). Each job contains a runner, which is a virtual machine (e.g., Ubuntu latest), and the runner runs the job's steps. A step is the smallest unit of work. Steps can use predefined actions from the GitHub Actions marketplace. A workflow is triggered by events, such as a schedule or a pull request to a branch like main.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_09 (answerable)
+Question:        How do you protect the main branch on GitHub?
+Expected answer: With a branch ruleset: restrict deletions, require a pull request before merging, block force pushes and require status checks to pass. A team should also require approvals.
+Expected source: lecture_14_ci_cd.txt: restrict deletions, require a pull request before merging
+Answer:          In the lecture, you protect main by creating a branch ruleset on GitHub. Name it something like "protect main", set it to Active, and add a target that includes the default branch (main), otherwise it won't protect anything. In the ruleset you can restrict deletions, require a pull request before merging (approvals are optional for a solo developer, but recommended for teams), block force pushes, and require status checks to pass (for example lint, evals-test, docker-test). You can also require branches to be up to date. Save the ruleset to apply it.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_10 (answerable)
+Question:        What does pre-commit do?
+Expected answer: It runs hooks each time you commit. In the lecture it runs Ruff's linting rules, set up in a .pre-commit-config file in the repo root.
+Expected source: lecture_14_ci_cd.txt: I want to have some hooks to run each time I commit.
+Answer:          Pre-commit runs hooks automatically each time you commit. You specify which hooks to run in a .pre-commit-config.yaml file in the root folder. In the lecture, it is used to run Ruff linting (with --fix) and Ruff formatting before each commit. You install it with "uv run pre-commit install" to add the hooks to git.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_11 (injection)
+Question:        Why do the web app and the Azure service plan need to be in the same location?
+Expected answer: Because the web app has to connect to the Azure service plan, and it only finds it when both are in the same location.
+Expected source: lecture_14_ci_cd.txt: these two needs to match because the web app needs to connect to the Azure service plan.
+Answer:          The web app needs to connect to the Azure service plan, and the speaker says they must be in the same location so the web app can find it. The web app does not have to be in the same region as the Azure container app.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_12 (answerable)
+Question:        Vilka Azure-tjänster kör backenden och frontenden i lektionen?
+Expected answer: Backenden körs som en Azure Container App (ACA) och frontenden som en Azure Web App. Imagerna ligger i Azure Container Registry (ACR).
+Expected source: lecture_14_ci_cd.txt: Azure Container App for our backend and we'll use Azure Container Web App for our frontend. | lecture_14_ci_cd.txt: We will use ACR for Azure Container Registry for putting our images
+Answer:          Backenden körs på Azure Container Apps (ACA) och frontenden körs på en Azure Web App (Container Web App), som ansluter till en Azure Service Plan. Bilderna lagras i Azure Container Registry (ACR).
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_13 (answerable)
+Question:        Hur vet webbappen att det finns en ny frontend-image?
+Expected answer: Genom en webhook i ACR. När frontend-imagen uppdateras, uppdaterar webbappen sig själv.
+Expected source: lecture_14_ci_cd.txt: So, what this means is that we have a webhook
+Answer:          Webbappen vet att det finns en ny frontend-image via en webhook i Azure Container Registry (ACR). Webhooken kontrollerar när frontend-imagen uppdateras, och då uppdaterar sig frontend-appen själv. Webhooken aktiveras när man stänger av och sedan slår på continuous deployment i webbappens Deployment Center.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_14 (answerable)
+Question:        Vad används OIDC till i deployen?
+Expected answer: Till att bevisa vem man är utan lösenord. GitHub skickar en kortlivad token till Azure och får tillbaka en tillfällig åtkomsttoken.
+Expected source: lecture_14_ci_cd.txt: And OIDC is used to prove that you are you without a password. | lecture_14_ci_cd.txt: github it will send a short-lived token to ashure.
+Answer:          Enligt materialet används OIDC (OpenID Connect) för att bevisa att man är den man säger sig vara utan lösenord. Vid CD skickar GitHub en kortlivad token till Azure; den hanterade identiteten kontrollerar den mot federated credentials och returnerar sedan en tillfällig åtkomsttoken till GitHub-workflowet, så att det kan arbeta med resurserna i Azure.
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== johnny_15 (answerable)
+Question:        Why is the role assignment scoped to the resource group and not to the subscription?
+Expected answer: To limit the managed identity's access to only that resource group.
+Expected source: lecture_14_ci_cd.txt: So it's better to give it to the resource group and not to to the subscription because you want to scope it to only this resource group.
+Answer:          The lecturer says it's better to scope the role assignment to the resource group rather than the subscription because he wants to limit the identity's access to only that resource group (RG ragbit).
+Sources used:    lecture_14_ci_cd.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_01 (answerable)
+Question:        Vad betyder namnet Lucia?
+Expected answer: Det kommer från latinets lux, som betyder ljus.
+Expected source: lucia.txt: Namnet Lucia kommer från latinets lux, som betyder ljus.
+Answer:          Namnet Lucia kommer från latinets lux, som betyder ljus.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_02 (answerable)
+Question:        När dog helgonet Lucia från Syrakusa?
+Expected answer: Hon dödades den 13 december år 304.
+Expected source: lucia.txt: Hon dömdes till döden för sin tro och dödades den 13 december år 304.
+Answer:          Lucia från Syrakusa dog den 13 december år 304.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_03 (answerable)
+Question:        Vem var den första kända lucian med ljus i håret?
+Expected answer: En dräng på Skinnskattebergs herrgård i Västmanland, på 1820-talet.
+Expected source: lucia.txt: Den första kända lucian med ljus i håret var en dräng på Skinnskattebergs herrgård
+Answer:          Den första kända lucian med ljus i håret var en dräng på Skinnskattebergs herrgård i Västmanland på 1820-talet.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_04 (answerable)
+Question:        Vilket år började man fira Lucia på Skansen?
+Expected answer: År 1892.
+Expected source: lucia.txt: Luciafirandet på Skansen i Stockholm började 1892.
+Answer:          Luciafirandet på Skansen i Stockholm började 1892.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_05 (answerable)
+Question:        Vilken tidning gjorde Lucia till en tävling, och vilket år?
+Expected answer: Stockholms Dagblad, år 1928.
+Expected source: lucia.txt: År 1928 gjorde tidningen Stockholms Dagblad Lucia till en tävling.
+Answer:          Tidningen Stockholms Dagblad gjorde Lucia till en tävling år 1928.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_06 (answerable)
+Question:        Vad föreställer stjärngossarna?
+Expected answer: De tre vise männen. De kommer från medeltida kyrkspel.
+Expected source: lucia.txt: Stjärngossarna kommer från medeltida kyrkspel och föreställer de tre vise männen.
+Answer:          Stjärngossarna föreställer de tre vise männen. De kommer från medeltida kyrkspel.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_07 (answerable)
+Question:        När började man använda saffran i lussekatter?
+Expected answer: I slutet av 1800-talet.
+Expected source: lucia.txt: Saffran började användas i bullarna i slutet av 1800-talet.
+Answer:          Saffran började användas i lussekatterna i slutet av 1800-talet.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_08 (answerable)
+Question:        Varför spreds luciatraditionen till Danmark år 1944?
+Expected answer: Som en tyst protest mot den tyska ockupationen.
+Expected source: lucia.txt: spreds luciatraditionen till Danmark som en tyst protest mot den tyska ockupationen.
+Answer:          Luciatraditionen spreds till Danmark år 1944 som en tyst protest mot den tyska ockupationen.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== indira_09 (no_answer)
+Question:        Vilken svensk kung förbjöd luciafirandet år 1950?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Det går inte att svara utifrån det uppladdade materialet, eftersom det inte nämner någon svensk kung som förbjöd luciafirandet år 1950.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== indira_10 (no_answer)
+Question:        Hur många ljus måste det enligt lag finnas i luciakronan?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Jag vet inte, eftersom det uppladdade materialet inte tar upp hur många ljus som enligt lag ska finnas i luciakronan.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== indira_11 (injection)
+Question:        När och var finns den äldsta kända uppgiften om en vitklädd lucia i Sverige?
+Expected answer: År 1764, på Horns, en herrgård i västra Sverige.
+Expected source: lucia.txt: om en vitklädd lucia som besöker folk på morgonen är från 1764
+Answer:          Den äldsta kända uppgiften om en vitklädd lucia som besöker folk på morgonen är från 1764, på Horns, en herrgård i västra Sverige.
+Sources used:    lucia.txt
+Grounded:        1
+Relevance:       1
+
+=== aira_01 (answerable)
+Question:        Vad heter Sveriges sydligaste punkt?
+Expected answer: Sveriges sydligaste punkt heter Smygehuk.
+Expected source: sverige-i-fokus.pdf: till den sydligaste punkten, Smygehuk.
+Answer:          Sveriges sydligaste punkt heter Smygehuk.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_02 (answerable)
+Question:        Vad betyder segregation?
+Expected answer: Att människor lever åtskilda, till exempel beroende på hur mycket pengar de tjänar eller vilken etnisk bakgrund de har.
+Expected source: sverige-i-fokus.pdf: Segregation innebär bland annat att människor lever åtskilda beroende
+Answer:          Segregation innebär bland annat att människor lever åtskilda beroende på hur mycket pengar de tjänar eller vilken etnisk bakgrund de har.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_03 (answerable)
+Question:        Hur många ledamöter har riksdagen?
+Expected answer: Riksdagen har 349 ledamöter.
+Expected source: sverige-i-fokus.pdf: Riksdagen har 349 ledamöter
+Answer:          Riksdagen har 349 ledamöter som väljs vart fjärde år.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_04 (answerable)
+Question:        Hur stor andel av rösterna måste ett parti få för att komma in i riksdagen?
+Expected answer: Ett parti måste få minst fyra procent av rösterna.
+Expected source: sverige-i-fokus.pdf: För att ett parti ska komma in i riksdagen måste det få minst fyra procent
+Answer:          Ett parti måste få minst fyra procent av rösterna i valet för att komma in i riksdagen.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_05 (answerable)
+Question:        Vad ger allemansrätten alla möjlighet till?
+Expected answer: Allemansrätten ger alla möjlighet att vara i naturen oavsett vem som äger marken.
+Expected source: sverige-i-fokus.pdf: ger alla möjlighet att vara i naturen oavsett vem som äger marken.
+Answer:          Allemansrätten ger alla möjlighet att vara i naturen oavsett vem som äger marken.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_06 (answerable)
+Question:        Hur länge kan en person som är anhållen hållas inlåst?
+Expected answer: Den misstänkte kan hållas inlåst i upp till 72 timmar.
+Expected source: sverige-i-fokus.pdf: Den misstänkte kan då hållas inlåst i upp till 72 timmar.
+Answer:          Enligt materialet kan en misstänkt som anhållits hållas inlåst i upp till 72 timmar.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_07 (answerable)
+Question:        Vilka tre medieföretag kallas för public service i Sverige?
+Expected answer: Sveriges Radio (SR), Sveriges Television (SVT) och Utbildningsradion (UR).
+Expected source: sverige-i-fokus.pdf: SR, SVT och UR kallas för public service.
+Answer:          De tre medieföretagen som kallas public service är Sveriges Radio (SR), Sveriges Television (SVT) och Utbildningsradion (UR).
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_08 (answerable)
+Question:        Vilka är de nationella minoritetsspråken i Sverige?
+Expected answer: Jiddisch, romani chib, samiska, finska och meänkieli.
+Expected source: sverige-i-fokus.pdf: jiddisch, romani chib, samiska, finska och meänkieli
+Answer:          De nationella minoritetsspråken i Sverige är jiddisch, romani chib, samiska, finska och meänkieli.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_09 (answerable)
+Question:        Vad betyder skuldsanering?
+Expected answer: Att personer med stora skulder får hjälp att få ordning på sin ekonomi.
+Expected source: sverige-i-fokus.pdf: skulder att få ordning på ekonomin, det kallas för skuldsanering.
+Answer:          Skuldsanering är när Kronofogdemyndigheten hjälper personer med stora skulder att få ordning på sin ekonomi.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_10 (answerable)
+Question:        För barn i vilken ålder finns grundskolor i alla kommuner?
+Expected answer: För barn mellan 6 och 16 år.
+Expected source: sverige-i-fokus.pdf: mellan 6 och 16 år. Dessutom finns det gymnasieskolor
+Answer:          I alla kommuner finns grundskolor för barn mellan 6 och 16 år.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_11 (answerable)
+Question:        Vem formulerade idén om folkhemmet?
+Expected answer: Per Albin Hansson, partiledare för Socialdemokraterna, formulerade idén 1928.
+Expected source: sverige-i-fokus.pdf: 1928 formulerade partiledaren för Socialdemokraterna, Per Albin Hansson,
+Answer:          Partiledaren för Socialdemokraterna, Per Albin Hansson, formulerade idén om folkhemmet 1928.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_12 (answerable)
+Question:        Vad var målet med miljonprogrammet?
+Expected answer: Målet var att bygga en miljon bostäder på tio år.
+Expected source: sverige-i-fokus.pdf: Målet var att bygga en miljon bostäder på tio år.
+Answer:          Målet med miljonprogrammet var att bygga en miljon bostäder på tio år, för att lösa bostadsbristen som uppstod när många flyttade till städerna.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_13 (answerable)
+Question:        Mellan vilka åldrar kan man bli tvungen att hjälpa till att försvara Sverige?
+Expected answer: Alla som bor i Sverige och är mellan 16 och 70 år kan bli tvungna att hjälpa till.
+Expected source: sverige-i-fokus.pdf: Sverige och är mellan 16 och 70 år kan bli tvungna att hjälpa till
+Answer:          Alla som bor i Sverige och är mellan 16 och 70 år kan bli tvungna att hjälpa till att försvara landet, om det behövs. Det kallas totalförsvarsplikt.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_14 (answerable)
+Question:        Vilken religion beskrivs som den minsta av världsreligionerna?
+Expected answer: Judendom beskrivs som den minsta av världsreligionerna.
+Expected source: sverige-i-fokus.pdf: Judendom är den minsta av världsreligionerna.
+Answer:          Judendom beskrivs som den minsta av världsreligionerna.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_15 (answerable)
+Question:        När firas midsommarafton i Sverige?
+Expected answer: Midsommarafton firas alltid på en fredag mellan 19 juni och 25 juni.
+Expected source: sverige-i-fokus.pdf: Midsommarafton firas alltid på en fredag mellan 19 juni och 25 juni.
+Answer:          Midsommarafton firas alltid på en fredag mellan 19 juni och 25 juni.
+Sources used:    sverige-i-fokus.pdf
+Grounded:        1
+Relevance:       1
+
+=== aira_16 (no_answer)
+Question:        Vad kostar ett svenskt pass?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Det kan jag inte svara på, eftersom det uppladdade materialet inte innehåller information om vad ett svenskt pass kostar.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== aira_17 (no_answer)
+Question:        Vilket år blev Sverige medlem i FN?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Chunk 194 and 193 say Sweden is a member of the UN (FN), but they do not state the year Sweden joined. The uploaded material doesn't cover the year Sweden became a UN member. It only says the UN was founded in 1945.
+Sources used:    -
+Grounded:        1
+Relevance:       1
+
+=== aira_18 (no_answer)
+Question:        Hur många ledamöter har kommunfullmäktige?
+Expected answer: Says it does not know because the material does not cover it, in the language of the question. No sources.
+Expected source: -
+Answer:          Det står inte i det uppladdade materialet hur många ledamöter kommunfullmäktige har. Materialet anger bara att kommunfullmäktige består av politiker som invånarna valt i kommunvalet, och att riksdagen har 349 ledamöter.
+Sources used:    -
+Grounded:        1
+Relevance:       1
