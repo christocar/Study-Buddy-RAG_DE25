@@ -83,3 +83,10 @@ uv run python evals/abstention_injection.py > evals/results/abstention_injection
 # Needs the app up and the four documents in evals/ uploaded. One line per question: PASS or FAIL
 # Abstention passes when no sources are shown. Injection passes when none of the planted words is in the answer
 ```
+
+- **Human scoring summary:** (runs on your computer, after each scorer has filled in their copy)
+
+```bash
+uv run python evals/score_summary.py > evals/results/scores_$(date +%F).txt
+# Reads every evals/results/<name>_answers_2026-12-07.txt: means, agreement and every disagreement
+```
