@@ -63,6 +63,35 @@ You need [Docker](https://docs.docker.com/get-docker/) and two API keys (see bel
 
 5. Stop it with `docker compose down`. Your documents stay in the volumes. `docker compose down -v` deletes them too.
 
+## Deploy to Azure
+
+Terraform in `terraform/` builds everything from one laptop, and GitHub Actions (`.github/workflows/cd.yml`) deploys new images on merge to main.
+
+| Part | Runs as |
+| --- | --- |
+| Frontend | Web App (App Service B1) |
+| Backend | Container App, with LanceDB inside the container |
+| Postgres | Azure Database for PostgreSQL, flexible server |
+| Images | Azure Container Registry, pulled with a managed identity |
+
+To deploy, with Docker running and `az login` done:
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in your keys, never commit it
+terraform init
+terraform apply
+```
+
+The first time, create the tables once with `sql/schema.sql` against the new database.
+
+Good to know:
+
+- **YouTube is blocked from Azure.** YouTube refuses transcript requests from cloud IP addresses, so `POST /youtube` fails in the deploy. It works locally with docker compose. In Azure, use the fallback: copy the transcript from YouTube ("Show transcript"), save it as a `.txt` file and upload it.
+- **LanceDB is emptied when the backend restarts, Postgres is not.** After a restart or a new deploy, empty the `chunks` and `documents` tables before uploading again, or the duplicate check returns the old document without vectors.
+- **The whole API is behind `API_KEY`** (except `/health`), since the backend address is public.
+- **Remove everything after use** with `terraform destroy`. The Web App and the database are billed per hour while they exist.
+
 ## Keys in `.env`
 
 | Name | Needed | What it is for |
