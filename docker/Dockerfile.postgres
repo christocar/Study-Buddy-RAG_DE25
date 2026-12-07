@@ -1,0 +1,6 @@
+# Postgres for Azure: the same postgres:18 as docker compose, with our schema built in.
+# Compose mounts sql/schema.sql at start. Azure has nothing to mount, so it is copied in here.
+FROM postgres:18
+
+# Postgres runs every file in this folder once, the first time the data folder is empty
+COPY sql/schema.sql /docker-entrypoint-initdb.d/schema.sql
