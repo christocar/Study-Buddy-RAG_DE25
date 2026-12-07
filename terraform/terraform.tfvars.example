@@ -1,0 +1,36 @@
+# terraform.tfvars.example
+# Copy to terraform.tfvars (ignored by git) and fill in your own values:
+#   cp terraform.tfvars.example terraform.tfvars
+
+# ===== PERSONAL =====
+
+subscription_id = "" # az account show --query id -o tsv
+suffix          = "" # your initials, lowercase, e.g. "cc"
+
+# ===== KEYS - copy the values from your .env =====
+
+app_env = {
+  ANTHROPIC_API_KEY = ""
+  GRUNDEN_API_KEY   = ""
+
+  # The key for our own API (#94). The SAME value goes to the backend and the frontend.
+  # At least 32 characters: python -c "import secrets; print(secrets.token_urlsafe(32))"
+  API_KEY = ""
+
+  LLM_MODEL = "anthropic:claude-haiku-5-5"
+
+  # The Postgres sidecar creates this database and user on its first start.
+  # Pick a new, long password: it only lives in Azure.
+  POSTGRES_DB       = "study_buddy"
+  POSTGRES_USER     = "study_buddy"
+  POSTGRES_PASSWORD = ""
+
+  # Optional: leave empty to run without Logfire
+  LOGFIRE_TOKEN   = ""
+  LOGFIRE_API_KEY = ""
+}
+
+# ===== OPTIONAL - uncomment to override a default =====
+
+# location  = "swedencentral" # if your student subscription allows it
+# image_tag = "v2"            # bump after a code change
