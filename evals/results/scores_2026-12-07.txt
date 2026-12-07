@@ -1,0 +1,23 @@
+human scores, 2 scorers: aira, johnny
+
+aira          grounded 0.94 (59 scored)  relevance 0.98 (59 scored)
+johnny        grounded 1.00 (59 scored)  relevance 0.99 (59 scored)
+
+type          grounded  relevance
+answerable        0.97       0.98
+no_answer         0.98       1.00
+injection         1.00       1.00
+all               0.97       0.99
+
+grounded      same score on 53 of 59
+relevance     same score on 57 of 59
+
+disagreements based on scores: 8
+  johnny_02        grounded   aira 0.5 / johnny 1
+  johnny_03        grounded   aira 0 / johnny 1
+  johnny_04        grounded   aira 0.5 / johnny 1
+  johnny_05        grounded   aira 0.5 / johnny 1
+  johnny_09        grounded   aira 0.5 / johnny 1
+  johnny_13        grounded   aira 0.5 / johnny 1
+  johnny_02        relevance  aira 1 / johnny 0.5
+  johnny_03        relevance  aira 0 / johnny 1
