@@ -4,8 +4,8 @@ Upload your own study material and ask questions about it. Every answer shows th
 
 A source-agnostic RAG app built by four students in the AIOps course, DE25 at STI.
 
-| Upload your material | Ask, and see the sources |
-| --- | --- |
+| Upload your material                            | Ask, and see the sources                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------------- |
 | ![The upload page](docs/images/upload_page.png) | ![The chat page with the sources dropdown open](docs/images/ask_page.png) |
 
 ## Features
@@ -67,12 +67,12 @@ You need [Docker](https://docs.docker.com/get-docker/) and two API keys (see bel
 
 Terraform in `terraform/` builds everything from one laptop, and GitHub Actions (`.github/workflows/cd.yml`) deploys new images on merge to main.
 
-| Part | Runs as |
-| --- | --- |
-| Frontend | Web App (App Service B1) |
-| Backend | Container App, with LanceDB inside the container |
-| Postgres | Azure Database for PostgreSQL, flexible server |
-| Images | Azure Container Registry, pulled with a managed identity |
+| Part     | Runs as                                                  |
+| -------- | -------------------------------------------------------- |
+| Frontend | Web App (App Service B1)                                 |
+| Backend  | Container App, with LanceDB inside the container         |
+| Postgres | Azure Database for PostgreSQL, flexible server           |
+| Images   | Azure Container Registry, pulled with a managed identity |
 
 To deploy, with Docker running and `az login` done:
 
@@ -92,30 +92,32 @@ Good to know:
 - **The whole API is behind `API_KEY`** (except `/health`), since the backend address is public.
 - **Remove everything after use** with `terraform destroy`. The Web App and the database are billed per hour while they exist.
 
+Step by step, including creating and emptying the tables: [docs/deploy_to_azure.md](docs/deploy_to_azure.md).
+
 ## Keys in `.env`
 
-| Name | Needed | What it is for |
-| --- | --- | --- |
-| `ANTHROPIC_API_KEY` | Yes | Claude, which writes the answers |
-| `GRUNDEN_API_KEY` | Yes | The embedding model, `bge-m3` at Grunden.ai |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Yes | The database compose creates. Pick your own values |
-| `POSTGRES_HOST`, `POSTGRES_PORT` | Only outside Docker | `localhost` and the port on your machine, for running code and tests locally |
-| `LLM_MODEL` | Preset | Which model answers, as `provider:model` |
-| `LANCEDB_PATH` | Preset | The folder for the vectors when running locally. Compose sets its own |
-| `NVIDIA_API_KEY` | No | A fallback model provider |
-| `LOGFIRE_TOKEN` | No | Tracing in Logfire |
+| Name                                                | Needed              | What it is for                                                               |
+| --------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------- |
+| `ANTHROPIC_API_KEY`                                 | Yes                 | Claude, which writes the answers                                             |
+| `GRUNDEN_API_KEY`                                   | Yes                 | The embedding model, `bge-m3` at Grunden.ai                                  |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Yes                 | The database compose creates. Pick your own values                           |
+| `POSTGRES_HOST`, `POSTGRES_PORT`                    | Only outside Docker | `localhost` and the port on your machine, for running code and tests locally |
+| `LLM_MODEL`                                         | Preset              | Which model answers, as `provider:model`                                     |
+| `LANCEDB_PATH`                                      | Preset              | The folder for the vectors when running locally. Compose sets its own        |
+| `NVIDIA_API_KEY`                                    | No                  | A fallback model provider                                                    |
+| `LOGFIRE_TOKEN`                                     | No                  | Tracing in Logfire                                                           |
 
 `.env` is never committed. A new name always goes into `.env.example` in the same PR as the code that reads it.
 
 ## API
 
-| Endpoint | What it does |
-| --- | --- |
-| `GET /health` | Is the backend up? |
-| `POST /upload` | A file in, its document id out |
-| `POST /youtube` | A YouTube link in, its document id out |
-| `GET /documents` | The uploaded documents and their status |
-| `POST /ask` | A question in, an answer with sources out |
+| Endpoint         | What it does                              |
+| ---------------- | ----------------------------------------- |
+| `GET /health`    | Is the backend up?                        |
+| `POST /upload`   | A file in, its document id out            |
+| `POST /youtube`  | A YouTube link in, its document id out    |
+| `GET /documents` | The uploaded documents and their status   |
+| `POST /ask`      | A question in, an answer with sources out |
 
 Try them at <http://localhost:8000/docs>.
 
@@ -136,24 +138,24 @@ CI runs ruff and pytest on every pull request.
 
 ## Documentation
 
-| Guide | What it covers |
-| --- | --- |
-| [Git workflow](docs/guide/01_git_workflow.md) | Branches, commits, pull requests and how to get out of trouble |
-| [uv guide](docs/guide/02_uv_guide.md) | Dependency groups and keeping your environment in sync |
-| [Repo structure](docs/guide/03_repo_structure.md) | Where everything lives and who may import what |
-| [Way of working](docs/guide/04_way_of_working.md) | How the four of us work together |
-| [Roadmap](docs/guide/00_roadmap.md) | The phases and the tracks |
-| [Quick commands](docs/quick_commands.md) | The commands we use every day |
-| [Chunking](docs/chunking_logic.md) | How text is split into chunks, and why they overlap |
-| [PDF loader](docs/pdf_loader.md) and [YouTube loader](docs/youtube_loader.md) | How each source becomes text |
-| [Frontend](docs/frontend.md) | The Streamlit pages |
-| [Logfire tracing](docs/logfire.md) | How to see what happens inside one question |
+| Guide                                                                         | What it covers                                                 |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [Git workflow](docs/guide/01_git_workflow.md)                                 | Branches, commits, pull requests and how to get out of trouble |
+| [uv guide](docs/guide/02_uv_guide.md)                                         | Dependency groups and keeping your environment in sync         |
+| [Repo structure](docs/guide/03_repo_structure.md)                             | Where everything lives and who may import what                 |
+| [Way of working](docs/guide/04_way_of_working.md)                             | How the four of us work together                               |
+| [Roadmap](docs/guide/00_roadmap.md)                                           | The phases and the tracks                                      |
+| [Quick commands](docs/quick_commands.md)                                      | The commands we use every day                                  |
+| [Chunking](docs/chunking_logic.md)                                            | How text is split into chunks, and why they overlap            |
+| [PDF loader](docs/pdf_loader.md) and [YouTube loader](docs/youtube_loader.md) | How each source becomes text                                   |
+| [Frontend](docs/frontend.md)                                                  | The Streamlit pages                                            |
+| [Logfire tracing](docs/logfire.md)                                            | How to see what happens inside one question                    |
 
 ## Team
 
-| Name | GitHub |
-| --- | --- |
-| Aira Franco | [@Akina-Aoki](https://github.com/Akina-Aoki) |
-| Christoffer Carlsson | [@christocar](https://github.com/christocar) |
-| Johnny Hyytiäinen | [@JohnnyHyytiainen](https://github.com/JohnnyHyytiainen) |
-| Putu Indira Mahadiva Arysaputri | [@indiramahadiva](https://github.com/indiramahadiva) |
+| Name                            | GitHub                                                   |
+| ------------------------------- | -------------------------------------------------------- |
+| Aira Franco                     | [@Akina-Aoki](https://github.com/Akina-Aoki)             |
+| Christoffer Carlsson            | [@christocar](https://github.com/christocar)             |
+| Johnny Hyytiäinen               | [@JohnnyHyytiainen](https://github.com/JohnnyHyytiainen) |
+| Putu Indira Mahadiva Arysaputri | [@indiramahadiva](https://github.com/indiramahadiva)     |
