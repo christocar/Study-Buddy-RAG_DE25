@@ -81,11 +81,24 @@ uv run python evals/score_summary.py > evals/results/scores_$(date +%F).txt
 |---|---|---|
 | Retrieval, 2026-12-04, chunk size 1000, overlap 200 | `evals/results/2026-12-04.txt` | hit rate@1 0.79, @3 0.92, @5 0.94, @10 0.96. MRR@10 0.86 |
 | Abstention and injection, 2026-12-04 | `evals/results/abstention_injection_2026-12-04.txt` | abstention 10 of 11, injection 3 of 3 |
-| Human scoring, answers from 2026-12-07 with k = 5, scored by Johnny and Aira | `evals/results/scores_<date>.txt` | *filled in when both scorers are done* |
+| Human scoring, answers from 2026-12-07 with k = 5, scored by Johnny and Aira | `evals/results/scores_2026-12-07.txt` | Grounded mean: Aira 0.94, Johnny 1.00. Relevance mean: Aira 0.98, Johnny 0.99. Same score on 53 of 59 (grounded) and 57 of 59 (relevance) |
 
-**Where we disagreed:** *filled in from the summary.*
+**Where we disagreed:** 8 scores on 6 answers. All 6 are Johnny's lecture questions. On the other 53 answers we gave the same scores.
+
+| Answer | Aira | Johnny | What happened |
+|---|---|---|---|
+| `johnny_03` | G 0, R 0 | G 1, R 1 | The question was if you can deploy to AWS or GCP. The app said "I don't know" and showed no sources. The lecture says it is possible. Aira scored the answer as wrong. |
+| `johnny_04` | G 0.5, R 1 | G 1, R 1 | The app says it doesn't know the steps, but it still shows a source. That is why the abstention eval gave a FAIL. |
+| `johnny_02` | G 0.5, R 1 | G 1, R 0.5 | The answer says the material doesn't define CI/CD. The lecture does. The rest of the answer is correct. |
+| `johnny_05`, `johnny_09`, `johnny_13` | G 0.5, R 1 | G 1, R 1 | Aira gave 0.5 for one small detail she could not match to the lecture. For example the file name `CI_CD.yaml` in `johnny_05`, and that the webhook "activates" when you toggle continuous deployment in `johnny_13`. |
+
+`johnny_03` is the one that matters most. It is not only a different opinion. The answer is in the document and the app did not find it, so it said "I don't know". We should look at this in the retrieval.
+
+`johnny_04` shows that our rubric is unclear when the app says "I don't know" but still shows sources. We could use a graded score for these, like CRAG.
 
 ## Limits
 
 - Each eval is one run. The model words its answers differently from run to run, so the human scores belong to the answer file they were made on.
 - Two scorers and 59 questions make a small baseline. An LLM judge can be measured against it later.
+- Almost every answer got a 1, so it is easy to agree. 90% and 97% agreement looks better than it is.
+- All 6 disagreements are from the same lecture, so we don't know if we would disagree as much on the other documents.
