@@ -1,0 +1,54 @@
+# cd.yml - deploys main to Azure (#91)
+# On every merge to main: build the new images, push them, switch the apps to them.
+name: CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # a "Run workflow" button for the first deploy
+
+permissions:
+  id-token: write # lets GitHub log in to Azure without a password (OIDC)
+  contents: read
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true' # off until Christoffer turns it on
+    runs-on: ubuntu-latest
+    env:
+      # names from Christoffer's terraform, saved as repo variables
+      ACR: ${{ vars.ACR_LOGIN_SERVER }} # acrstudybuddy<suffix>.azurecr.io
+      RG: ${{ vars.RESOURCE_GROUP }} # rg-study-buddy
+      BACKEND_APP: ${{ vars.BACKEND_APP }} # study-buddy-backend
+      FRONTEND_APP: ${{ vars.FRONTEND_APP }} # app-study-buddy-<suffix>
+      TAG: ${{ github.sha }} # the commit id as image tag
+
+    steps:
+      # 1. get the code
+      - uses: actions/checkout@v7
+
+      # 2. log in to Azure
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # 3. log in to the registry
+      - run: az acr login --name "${ACR%%.*}"
+
+      # 4. build and push the two images we change. The postgres image only
+      # changes with schema.sql, so terraform builds it and CD skips it
+      - run: |
+          docker build -f docker/Dockerfile.backend  -t "$ACR/study-buddy-backend:$TAG" .
+          docker build -f docker/Dockerfile.frontend -t "$ACR/study-buddy-frontend:$TAG" .
+          docker push "$ACR/study-buddy-backend:$TAG"
+          docker push "$ACR/study-buddy-frontend:$TAG"
+
+      # 5. switch the apps to the new images
+      - run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az containerapp update --name "$BACKEND_APP" --resource-group "$RG" \
+            --container-name backend --image "$ACR/study-buddy-backend:$TAG"
+          az webapp config container set --name "$FRONTEND_APP" --resource-group "$RG" \
+            --container-image-name "$ACR/study-buddy-frontend:$TAG"

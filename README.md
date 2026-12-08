@@ -4,8 +4,8 @@ Upload your own study material and ask questions about it. Every answer shows th
 
 A source-agnostic RAG app built by four students in the AIOps course, DE25 at STI.
 
-| Upload your material | Ask, and see the sources |
-| --- | --- |
+| Upload your material                            | Ask, and see the sources                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------------- |
 | ![The upload page](docs/images/upload_page.png) | ![The chat page with the sources dropdown open](docs/images/ask_page.png) |
 
 ## Features
@@ -69,6 +69,37 @@ You need [Docker](https://docs.docker.com/get-docker/) and two API keys (see bel
 
 5. Stop it with `docker compose down`. Your documents stay in the volumes. `docker compose down -v` deletes them too.
 
+## Deploy to Azure
+
+Terraform in `terraform/` builds everything from one laptop, and GitHub Actions (`.github/workflows/cd.yml`) deploys new images on merge to main.
+
+| Part     | Runs as                                                  |
+| -------- | -------------------------------------------------------- |
+| Frontend | Web App (App Service B1)                                 |
+| Backend  | Container App, with LanceDB inside the container         |
+| Postgres | Azure Database for PostgreSQL, flexible server           |
+| Images   | Azure Container Registry, pulled with a managed identity |
+
+To deploy, with Docker running and `az login` done:
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # fill in your keys, never commit it
+terraform init
+terraform apply
+```
+
+The first time, create the tables once with `sql/schema.sql` against the new database.
+
+Good to know:
+
+- **YouTube is blocked from Azure.** YouTube refuses transcript requests from cloud IP addresses, so `POST /youtube` fails in the deploy. It works locally with docker compose. In Azure, use the fallback: copy the transcript from YouTube ("Show transcript"), save it as a `.txt` file and upload it.
+- **LanceDB is emptied when the backend restarts, Postgres is not.** After a restart or a new deploy, empty the `chunks` and `documents` tables before uploading again, or the duplicate check returns the old document without vectors.
+- **The whole API is behind `API_KEY`** (except `/health`), since the backend address is public.
+- **Remove everything after use** with `terraform destroy`. The Web App and the database are billed per hour while they exist.
+
+Step by step, including creating and emptying the tables: [docs/deploy_to_azure.md](docs/deploy_to_azure.md).
+
 ## Keys in `.env`
 
 | Name | Needed | What it is for |
@@ -86,13 +117,13 @@ You need [Docker](https://docs.docker.com/get-docker/) and two API keys (see bel
 
 ## API
 
-| Endpoint | What it does |
-| --- | --- |
-| `GET /health` | Is the backend up? |
-| `POST /upload` | A file in, its document id out |
-| `POST /youtube` | A YouTube link in, its document id out |
-| `GET /documents` | The uploaded documents and their status |
-| `POST /ask` | A question in, an answer with sources out |
+| Endpoint         | What it does                              |
+| ---------------- | ----------------------------------------- |
+| `GET /health`    | Is the backend up?                        |
+| `POST /upload`   | A file in, its document id out            |
+| `POST /youtube`  | A YouTube link in, its document id out    |
+| `GET /documents` | The uploaded documents and their status   |
+| `POST /ask`      | A question in, an answer with sources out |
 
 Try them at <http://localhost:8000/docs>.
 
@@ -133,9 +164,9 @@ CI runs ruff and pytest on every pull request.
 
 ## Team
 
-| Name | GitHub |
-| --- | --- |
-| Aira Franco | [@Akina-Aoki](https://github.com/Akina-Aoki) |
-| Christoffer Carlsson | [@christocar](https://github.com/christocar) |
-| Johnny Hyytiäinen | [@JohnnyHyytiainen](https://github.com/JohnnyHyytiainen) |
-| Putu Indira Mahadiva Arysaputri | [@indiramahadiva](https://github.com/indiramahadiva) |
+| Name                            | GitHub                                                   |
+| ------------------------------- | -------------------------------------------------------- |
+| Aira Franco                     | [@Akina-Aoki](https://github.com/Akina-Aoki)             |
+| Christoffer Carlsson            | [@christocar](https://github.com/christocar)             |
+| Johnny Hyytiäinen               | [@JohnnyHyytiainen](https://github.com/JohnnyHyytiainen) |
+| Putu Indira Mahadiva Arysaputri | [@indiramahadiva](https://github.com/indiramahadiva)     |
