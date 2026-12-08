@@ -36,6 +36,12 @@ flowchart LR
 - **Postgres is the source of truth.** It holds the text and where it came from. LanceDB holds only a vector per chunk, under the same `chunk_id`, so it can always be rebuilt from Postgres.
 - **One embedding model for both sides.** Questions and chunks go through the same function and model, otherwise their vectors can't be compared.
 
+## Overview phases video explanations
+
+<a href="https://youtube.com/playlist?list=PLUv4KaIrg72A">
+  <img src="docs/images/rag.png" alt="Watch the RAG playlist on YouTube" width="200">
+</a>
+
 ## Quick start
 
 You need [Docker](https://docs.docker.com/get-docker/) and two API keys (see below).
@@ -96,16 +102,16 @@ Step by step, including creating and emptying the tables: [docs/deploy_to_azure.
 
 ## Keys in `.env`
 
-| Name                                                | Needed              | What it is for                                                               |
-| --------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------- |
-| `ANTHROPIC_API_KEY`                                 | Yes                 | Claude, which writes the answers                                             |
-| `GRUNDEN_API_KEY`                                   | Yes                 | The embedding model, `bge-m3` at Grunden.ai                                  |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Yes                 | The database compose creates. Pick your own values                           |
-| `POSTGRES_HOST`, `POSTGRES_PORT`                    | Only outside Docker | `localhost` and the port on your machine, for running code and tests locally |
-| `LLM_MODEL`                                         | Preset              | Which model answers, as `provider:model`                                     |
-| `LANCEDB_PATH`                                      | Preset              | The folder for the vectors when running locally. Compose sets its own        |
-| `NVIDIA_API_KEY`                                    | No                  | A fallback model provider                                                    |
-| `LOGFIRE_TOKEN`                                     | No                  | Tracing in Logfire                                                           |
+| Name | Needed | What it is for |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | Yes | Claude, which writes the answers |
+| `GRUNDEN_API_KEY` | Yes | The embedding model, `bge-m3` at Grunden.ai |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Yes | The database compose creates. Pick your own values |
+| `POSTGRES_HOST`, `POSTGRES_PORT` | Only outside Docker | `localhost` and the port on your machine, for running code and tests locally |
+| `LLM_MODEL` | Preset | Which model answers, as `provider:model` |
+| `LANCEDB_PATH` | Preset | The folder for the vectors when running locally. Compose sets its own |
+| `NVIDIA_API_KEY` | No | A fallback model provider / Not used by the code at the moment |
+| `LOGFIRE_TOKEN` | No | Tracing in Logfire |
 
 `.env` is never committed. A new name always goes into `.env.example` in the same PR as the code that reads it.
 
@@ -130,6 +136,7 @@ uv sync                          # install everything
 uv run pytest                    # the tests, no keys needed
 uv run ruff check .              # lint
 uv run ruff format --check .     # formatting
+uv run lint-imports              # import rules (who may import what)
 ```
 
 The Postgres tests are skipped without a database. Start Postgres with `docker compose up -d postgres` and run them with `uv run --env-file .env pytest`.
@@ -138,18 +145,22 @@ CI runs ruff and pytest on every pull request.
 
 ## Documentation
 
-| Guide                                                                         | What it covers                                                 |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| [Git workflow](docs/guide/01_git_workflow.md)                                 | Branches, commits, pull requests and how to get out of trouble |
-| [uv guide](docs/guide/02_uv_guide.md)                                         | Dependency groups and keeping your environment in sync         |
-| [Repo structure](docs/guide/03_repo_structure.md)                             | Where everything lives and who may import what                 |
-| [Way of working](docs/guide/04_way_of_working.md)                             | How the four of us work together                               |
-| [Roadmap](docs/guide/00_roadmap.md)                                           | The phases and the tracks                                      |
-| [Quick commands](docs/quick_commands.md)                                      | The commands we use every day                                  |
-| [Chunking](docs/chunking_logic.md)                                            | How text is split into chunks, and why they overlap            |
-| [PDF loader](docs/pdf_loader.md) and [YouTube loader](docs/youtube_loader.md) | How each source becomes text                                   |
-| [Frontend](docs/frontend.md)                                                  | The Streamlit pages                                            |
-| [Logfire tracing](docs/logfire.md)                                            | How to see what happens inside one question                    |
+| Guide | What it covers |
+| --- | --- |
+| [Git workflow](docs/guide/01_git_workflow.md) | Branches, commits, pull requests and how to get out of trouble |
+| [uv guide](docs/guide/02_uv_guide.md) | Dependency groups and keeping your environment in sync |
+| [Repo structure](docs/guide/03_repo_structure.md) | Where everything lives and who may import what |
+| [Way of working](docs/guide/04_way_of_working.md) | How the four of us work together |
+| [Roadmap](docs/guide/00_roadmap.md) | The phases and the tracks |
+| [Quick commands](docs/quick_commands.md) | The commands we use every day |
+| [Chunking](docs/chunking_logic.md) | How text is split into chunks, and why they overlap |
+| [PDF loader](docs/pdf_loader.md) and [YouTube loader](docs/youtube_loader.md) | How each source becomes text |
+| [GET /documents](docs/get_documents.md) | The endpoint that lists uploaded documents, newest first |
+| [Save to Postgres](docs/save_to_postgres.md) | How a document and its chunks are written to Postgres, and the ids that come back |
+| [Read chunks by id](docs/read_chunks_by_id.md) | How the chunk ids from the vector search become text, file name and place |
+| [The shapes](docs/shapes_of_basemodels.md) | The five Pydantic models in `models.py` that every track hands to the next |
+| [Frontend](docs/frontend.md) | The Streamlit pages |
+| [Logfire tracing](docs/logfire.md) | How to see what happens inside one question |
 
 ## Team
 

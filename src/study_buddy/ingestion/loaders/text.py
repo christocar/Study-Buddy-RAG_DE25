@@ -5,8 +5,9 @@
 """
 The loader for .txt and .md files.
 
-Who calls it: ingest_file() in ingestion/pipeline.py (ticket #34). It gets the
-file name and the raw bytes from POST /upload and passes them on.
+Who calls it: load_file() in ingestion/loaders/router.py (ticket #53), which
+picks this loader for .txt and .md. It gets the file name and the raw bytes
+that POST /upload received.
 
 What it hands on: ONE Document with ONE Section that holds the whole text.
 The chunker (ticket #25) cuts that Section into chunks.
@@ -18,8 +19,8 @@ from pathlib import PurePath
 
 from study_buddy.models import Document, Section
 
-# The only suffixes this loader understands. PDF and YouTube get their own
-# loaders later, and a router (phase 2) will pick the right one.
+# The only suffixes this loader understands. PDF and YouTube have their own
+# loaders, and the router picks the right one.
 SUPPORTED_SUFFIXES = {"txt", "md"}
 
 
