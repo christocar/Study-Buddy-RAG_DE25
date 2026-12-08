@@ -85,16 +85,30 @@ uv run python evals/score_summary.py > evals/results/scores_$(date +%F).txt
 
 **Where we disagreed:** 8 scores on 6 answers. All 6 are Johnny's lecture questions. On the other 53 answers we gave the same scores.
 
-| Answer | Aira | Johnny | What happened |
-|---|---|---|---|
-| `johnny_03` | G 0, R 0 | G 1, R 1 | The question was if you can deploy to AWS or GCP. The app said "I don't know" and showed no sources. The lecture says it is possible. Aira scored the answer as wrong. |
-| `johnny_04` | G 0.5, R 1 | G 1, R 1 | The app says it doesn't know the steps, but it still shows a source. That is why the abstention eval gave a FAIL. |
-| `johnny_02` | G 0.5, R 1 | G 1, R 0.5 | The answer says the material doesn't define CI/CD. The lecture does. The rest of the answer is correct. |
-| `johnny_05`, `johnny_09`, `johnny_13` | G 0.5, R 1 | G 1, R 1 | Aira gave 0.5 for one small detail she could not match to the lecture. For example the file name `CI_CD.yaml` in `johnny_05`, and that the webhook "activates" when you toggle continuous deployment in `johnny_13`. |
+We settled the 6 answers together, against the lecture transcript `evals/lecture_14_ci_cd.txt`: 3 went Aira's way and 3 went Johnny's. The agreed score is in its own column. Both score files stay as they are, since the two independent scores are what we measured.
 
-`johnny_03` is the one that matters most. It is not only a different opinion. The answer is in the document and the app did not find it, so it said "I don't know". We should look at this in the retrieval.
+| Answer | Aira | Johnny | Agreed | What happened |
+|---|---|---|---|---|
+| `johnny_03` | G 0, R 0 | G 1, R 1 | G 0, R 0 | The question was if you can deploy to AWS or GCP. The app said "I don't know" and showed no sources. The lecture says it is possible, so the answer is wrong and the question is not answered. |
+| `johnny_04` | G 0.5, R 1 | G 1, R 1 | G 1, R 1 | The app says it doesn't know the steps, but it still shows a source. Everything the answer says is in the lecture. The source it shows is why the abstention eval gave a FAIL. |
+| `johnny_02` | G 0.5, R 1 | G 1, R 0.5 | G 0.5, R 1 | The answer says the material doesn't define CI/CD. The lecturer says what CI and CD stand for, so that claim is wrong. The rest of the answer explains what CI/CD means and what it does. |
+| `johnny_05` | G 0.5, R 1 | G 1, R 1 | G 0.5, R 1 | The answer names the file `CI_CD.yaml`. The lecture makes two files, one for CI and one for CD. |
+| `johnny_09` | G 0.5, R 1 | G 1, R 1 | G 1, R 1 | Every step in the answer is in the lecture: the ruleset name, Active, the target on the default branch, approvals for teams, force pushes and up to date. |
+| `johnny_13` | G 0.5, R 1 | G 1, R 1 | G 1, R 1 | The lecturer toggles continuous deployment off and on in the Deployment Center, and then the webhook shows up in ACR. |
+
+`johnny_03` is the one that matters most. The answer is in the document, the app did not find it and said "I don't know". We should look at this in the retrieval.
 
 `johnny_04` shows that our rubric is unclear when the app says "I don't know" but still shows sources. We could use a graded score for these, like CRAG.
+
+### What two scorers taught us
+
+Two people with the same rubric still read answers differently. Five things we take with us:
+
+- **Agree on the rubric before the first score.** The rubric is the framework both scorers measure against. Ours says what 1, 0.5 and 0 mean. It has no rule for an "I don't know" that still shows a source (`johnny_04`), or for how much of a two-part question an answer must cover to get relevance 1 (`johnny_02`, where our relevance scores split). Each case like that needs a rule and an example before scoring starts.
+- **Blind scoring covers the questions too.** We scored without seeing each other's scores. Johnny also scored his own lecture questions, where he knew the answers. All 6 disagreements are on those questions, and he gave the higher grounded score on all 6. Next time, nobody scores a question they wrote.
+- **Context decides the score.** The app answers from the five chunks it gets. We scored with the whole lecture in front of us, and each of us also brought what we remember from it. With different context, two careful people can reach different scores on the same answer. Next time, the answer file shows the chunks under each answer, so the scorers see what the app saw.
+- **Check each claim against the source text.** A source tells you where the answer comes from. Grounded means every claim is in that source. In `johnny_05` the source is right and the file name is still wrong.
+- **A disagreement can point at the app.** `johnny_03` started as a different score and ended as a retrieval miss.
 
 ## Limits
 
