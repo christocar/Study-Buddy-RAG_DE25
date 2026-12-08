@@ -36,6 +36,12 @@ flowchart LR
 - **Postgres is the source of truth.** It holds the text and where it came from. LanceDB holds only a vector per chunk, under the same `chunk_id`, so it can always be rebuilt from Postgres.
 - **One embedding model for both sides.** Questions and chunks go through the same function and model, otherwise their vectors can't be compared.
 
+## Overview phases video explanations
+
+<a href="https://youtube.com/playlist?list=PLUv4KaIrg72A">
+  <img src="docs/images/rag.png" alt="Watch the RAG playlist on YouTube" width="200">
+</a>
+
 ## Quick start
 
 You need [Docker](https://docs.docker.com/get-docker/) and two API keys (see below).
