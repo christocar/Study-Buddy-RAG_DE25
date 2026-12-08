@@ -73,7 +73,7 @@ You need [Docker](https://docs.docker.com/get-docker/) and two API keys (see bel
 | `POSTGRES_HOST`, `POSTGRES_PORT` | Only outside Docker | `localhost` and the port on your machine, for running code and tests locally |
 | `LLM_MODEL` | Preset | Which model answers, as `provider:model` |
 | `LANCEDB_PATH` | Preset | The folder for the vectors when running locally. Compose sets its own |
-| `NVIDIA_API_KEY` | No | A fallback model provider |
+| `NVIDIA_API_KEY` | No | A fallback model provider / Not used by the code at the moment |
 | `LOGFIRE_TOKEN` | No | Tracing in Logfire |
 
 `.env` is never committed. A new name always goes into `.env.example` in the same PR as the code that reads it.
@@ -99,6 +99,7 @@ uv sync                          # install everything
 uv run pytest                    # the tests, no keys needed
 uv run ruff check .              # lint
 uv run ruff format --check .     # formatting
+uv run lint-imports              # import rules (who may import what)
 ```
 
 The Postgres tests are skipped without a database. Start Postgres with `docker compose up -d postgres` and run them with `uv run --env-file .env pytest`.
@@ -117,6 +118,10 @@ CI runs ruff and pytest on every pull request.
 | [Quick commands](docs/quick_commands.md) | The commands we use every day |
 | [Chunking](docs/chunking_logic.md) | How text is split into chunks, and why they overlap |
 | [PDF loader](docs/pdf_loader.md) and [YouTube loader](docs/youtube_loader.md) | How each source becomes text |
+| [GET /documents](docs/get_documents.md) | The endpoint that lists uploaded documents, newest first |
+| [Save to Postgres](docs/save_to_postgres.md) | How a document and its chunks are written to Postgres, and the ids that come back |
+| [Read chunks by id](docs/read_chunks_by_id.md) | How the chunk ids from the vector search become text, file name and place |
+| [The shapes](docs/shapes_of_basemodels.md) | The five Pydantic models in `models.py` that every track hands to the next |
 | [Frontend](docs/frontend.md) | The Streamlit pages |
 | [Logfire tracing](docs/logfire.md) | How to see what happens inside one question |
 
