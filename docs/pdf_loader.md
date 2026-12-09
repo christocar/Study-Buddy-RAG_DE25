@@ -159,7 +159,7 @@ A scanned PDF looks fine to a human but has **no text layer**. pypdf only reads 
 
 ## 6. The tests
 
-In `tests/test_ingestion_loader_pdf.py` (10 tests) and 2 new ones in `tests/test_ingestion_loader_router.py`. **No Postgres, no API key.** They run in CI.
+In `tests/ingestion/test_ingestion_loader_pdf.py` (10 tests) and 2 new ones in `tests/ingestion/test_ingestion_loader_router.py`. **No Postgres, no API key.** They run in CI.
 
 Only one real file is used: `tests/data/sample.pdf` (3 short pages). The odd cases are built **inside the test**, so no extra files:
 
@@ -222,7 +222,7 @@ for number, page in enumerate(reader.pages, start=1):
 ### 8b. Run the tests
 
 ```powershell
-uv run pytest tests/test_ingestion_loader_pdf.py tests/test_ingestion_loader_router.py -v
+uv run pytest tests/ingestion/test_ingestion_loader_pdf.py tests/ingestion/test_ingestion_loader_router.py -v
 ```
 
 ### 8c. See it in the real app

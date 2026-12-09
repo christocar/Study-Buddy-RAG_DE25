@@ -492,7 +492,7 @@ What happens when the input is "weird"? A good function has a clear answer for e
 
 ## 10. The tests
 
-All 7 new tests are in `tests/test_storage_postgres.py`. They run against the **real Postgres in Docker**, and they use `save_document()` from #26 to create the rows first (arrange), then call `read_chunks_by_ids()` (act), then check (assert).
+All 7 new tests are in `tests/storage/test_storage_postgres.py`. They run against the **real Postgres in Docker**, and they use `save_document()` from #26 to create the rows first (arrange), then call `read_chunks_by_ids()` (act), then check (assert).
 
 ```mermaid
 flowchart LR
@@ -542,7 +542,7 @@ docker compose up -d postgres
 ```
 
 ```powershell
-uv run --env-file .env pytest tests/test_storage_postgres.py -v
+uv run --env-file .env pytest tests/storage/test_storage_postgres.py -v
 ```
 
 Expect **16 passed** (9 from #26 + 7 new). Then once **without** `--env-file` to see them skip, like in CI:

@@ -16,6 +16,7 @@ import os
 
 import logfire
 import pytest
+from logfire.variables import LocalVariablesOptions, VariablesConfig
 
 from study_buddy.storage.postgres import get_connection
 
@@ -29,11 +30,14 @@ def api_key_off(monkeypatch):
 
 @pytest.fixture(autouse=True, scope="session")
 def quiet_logfire():
-    # Turn Logfire on ONCE for the whole test run, in a "send nothing, print
-    # nothing" mode. Without this, code that uses a span gives a
-    # LogfireNotConfiguredWarning, and a run with --env-file .env would send
-    # test spans to the real Logfire project.
-    logfire.configure(send_to_logfire=False, console=False)
+
+    # variables=: an empty local config, so the prompt always comes from the
+    # repo. With LOGFIRE_API_KEY in .env, Logfire would fetch it from the project.
+    logfire.configure(
+        send_to_logfire=False,
+        console=False,
+        variables=LocalVariablesOptions(config=VariablesConfig(variables={})),
+    )
 
 
 @pytest.fixture

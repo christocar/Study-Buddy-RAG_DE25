@@ -15,7 +15,7 @@ from pypdf import PdfReader, PdfWriter
 from study_buddy.ingestion.chunker import chunk_document
 from study_buddy.ingestion.loaders.pdf import load_pdf
 
-SAMPLE = Path(__file__).parent / "data" / "sample.pdf"
+SAMPLE = Path(__file__).parent.parent / "data" / "sample.pdf"
 
 
 @pytest.fixture

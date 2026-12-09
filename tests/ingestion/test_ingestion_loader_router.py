@@ -13,7 +13,7 @@ import pytest
 
 from study_buddy.ingestion.loaders.router import load_file
 
-SAMPLE_PDF = Path(__file__).parent / "data" / "sample.pdf"
+SAMPLE_PDF = Path(__file__).parent.parent / "data" / "sample.pdf"
 
 
 # Test to make sure correct loaders are being reached

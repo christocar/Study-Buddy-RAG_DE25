@@ -65,8 +65,8 @@ The tests, in Git Bash:
 
 ```bash
 # the comparison, with plain sets, no database needed
-uv run pytest tests/test_storage_reconcile.py -v
+uv run pytest tests/storage/test_storage_reconcile.py -v
 
 # the two readers, against the Postgres in compose and a temporary LanceDB folder
-uv run --env-file .env pytest tests/test_storage_postgres.py tests/test_storage_vector_store.py -k "read_chunk_ids or read_vector_ids" -v
+uv run --env-file .env pytest tests/storage/test_storage_postgres.py tests/storage/test_storage_vector_store.py -k "read_chunk_ids or read_vector_ids" -v
 ```
