@@ -49,8 +49,8 @@ The tests, in Git Bash:
 
 ```bash
 # pipeline, with fakes, no database needed
-uv run pytest tests/test_ingestion_pipeline.py -k "same_txt or duplicate or different_text" -v
+uv run pytest tests/ingestion/test_ingestion_pipeline.py -k "same_txt or duplicate or different_text" -v
 
 # storage, against the Postgres in compose
-uv run --env-file .env pytest tests/test_storage_postgres.py -k hash -v
+uv run --env-file .env pytest tests/storage/test_storage_postgres.py -k hash -v
 ```

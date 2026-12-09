@@ -71,7 +71,7 @@ flowchart TD
 | A column in `schema.sql` | `DocumentInfo` fields and the SELECT | The names must match, `class_row` builds the model from the column names |
 | `Document.source_type` (a new loader, a new file type) | `DocumentInfo.source_type` | Both use the same `Literal`. A new type that is only in `Document` makes this endpoint fail with a 500 on that row |
 | The status names in #56 | `DocumentInfo.status` | It is a `Literal`, so any other value in the table breaks the whole list |
-| The names `get_connection` or `read_documents`, or how `api/documents.py` imports them | `tests/test_api_documents.py` | The tests swap exactly those two names with `monkeypatch` |
+| The names `get_connection` or `read_documents`, or how `api/documents.py` imports them | `tests/api/test_api_documents.py` | The tests swap exactly those two names with `monkeypatch` |
 | The fields of the response | #58 (Indira) | The frontend builds against them |
 
 Two rules from the repo guide still hold: `storage/` imports only from `models.py`, and the frontend never imports from the backend, it only calls the API over HTTP.
@@ -157,11 +157,11 @@ The storage tests save their own documents and keep only those (`read_saved`), b
 ## 5. Try it yourself
 
 ```powershell
-uv run pytest tests/test_api_documents.py -v
+uv run pytest tests/api/test_api_documents.py -v
 ```
 
 ```powershell
-uv run --env-file .env pytest tests/test_storage_postgres.py -v
+uv run --env-file .env pytest tests/storage/test_storage_postgres.py -v
 ```
 
 Then in Swagger (`http://localhost:8000/docs`): upload a file with `POST /upload`, call `GET /documents`, and check that the new file is on top.

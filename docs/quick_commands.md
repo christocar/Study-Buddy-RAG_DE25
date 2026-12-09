@@ -18,11 +18,13 @@ uv run ruff format --check .
 uv run lint-imports
 ```
 
-- **Run test suite:**
+- **Run test suite:** (tests live in one folder per part: `tests/api/`, `tests/ingestion/`, `tests/qa/` and so on)
 
 ```bash
-uv run pytest       # For the entire suite
-uv run pytest -q    # If you want to run the entire suite but not be hit with a wall of text in terminal
+docker compose up -d postgres       # The Postgres tests need the database running
+uv run --env-file .env pytest -q    # The entire suite, nothing skipped
+uv run pytest -q                    # Like CI: no Postgres, so the Postgres tests are skipped
+uv run pytest tests/ingestion -q    # One folder only
 ```
 
 - **Run the app locally (without Docker):**

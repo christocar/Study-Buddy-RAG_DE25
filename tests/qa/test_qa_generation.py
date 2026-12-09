@@ -6,8 +6,6 @@ reply right. Whether the real model says it doesn't know is checked by hand,
 with a real key.
 """
 
-import os
-
 import pytest
 from pydantic_ai import capture_run_messages, models
 from pydantic_ai.models.test import TestModel
@@ -88,10 +86,6 @@ def test_no_used_chunks_gives_no_sources(missing):
 
 
 def test_without_logfire_the_repo_prompt_is_used():
-    # With a key, e.g. from uv run --env-file .env, Logfire may serve another version
-    if os.getenv("LOGFIRE_API_KEY"):
-        pytest.skip("LOGFIRE_API_KEY is set, so Logfire may serve the prompt")
-
     # Without a key Logfire serves nothing, and the repo text wins
     assert generation_prompt.get().reason == "code_default"
 

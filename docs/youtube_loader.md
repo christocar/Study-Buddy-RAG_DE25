@@ -48,7 +48,7 @@ curl -s -X POST http://localhost:8000/youtube \
 ## Test it without network
 
 ```bash
-uv run pytest tests/test_ingestion_loader_youtube.py tests/test_api_youtube.py
+uv run pytest tests/ingestion/test_ingestion_loader_youtube.py tests/api/test_api_youtube.py
 ```
 
 The library and the pipeline are faked, so no video is fetched when running test-suite.
